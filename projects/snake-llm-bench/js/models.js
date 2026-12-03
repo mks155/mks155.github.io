@@ -976,5 +976,28 @@ window.SNAKE_LLM_MODELS = [
     },
     note: "打开就在跑，方向键和 WASD 都能转，空格能暂停、R 能重开，吃到食物加一分。速度不变，没有最高分和声音，贴着自己尾巴转会判死。",
     tags: ["可玩", "无加速", "最高分失效"]
+  },
+  {
+    id: "ternary-bonsai-2.5-27b-q2_0-extra-high",
+    name: "Ternary-Bonsai-2.5-27B (Extra High)",
+    file: "models/Ternary-Bonsai-2.5-27B-GGUF · Q2_0-Extra High-68.7.html",
+    family: "Ternary-Bonsai",
+    quant: "Q2_0",
+    params: "27B",
+    backend: "Unsloth Desktop",
+    tps: 68.7,
+    uploadedAt: "2026-12-03",
+    review: {
+      rubric: "1.0",
+      score: 935,
+      grade: "S",
+      verdict: "可玩",
+      evidence: "[T2 实测] 遮罩里的「开始游戏」104x45、elementFromPoint 命中自身 => 可达；点击后蛇立即开始逐格推进，空格在 ready/dead 态也能直接开局 => boot 200（本轮测试时浏览器窗口被遮挡，rAF 被浏览器限到 1fps，首次变化实测 443ms；源码 state.tick=150ms，前台正常帧率下为 ~150ms）。[T3 实测] 用蛇眼白色像素定位蛇头：派发 ArrowUp/ArrowLeft/KeyW/KeyD 后蛇头分别向对应方向推进；在画布上构造 TouchEvent 上滑后，下一步蛇头由 (10,10) 变 (10,9) => 滑动生效；页面无屏幕方向键控件 => ctrl 55。[T4 实测] 朝上推进时派发 ArrowDown，蛇头继续由 (10,9) 走到 (10,7) 且未判死 => 180° 被拒；[静态判定] 撞墙判死（实测撞顶墙后弹出「游戏结束」）、食物从空位枚举生成不会压身；但自撞检测写的是 eating ? snake.slice(0,-1) : snake —— 未进食时把本步即将移走的尾节也算进去，贴尾转向会被误判撞死 => 错一项 => rule 45。[T5 静态判定] 每 50 分升一级，tick = max(70, 150-(level-1)*8)，主循环每帧重读 state.tick，加速赋值无异常、无死代码 => 渐进加速 => pace 125。[T8 实测] 吃到第一个食物后 HUD 分数 0→10；撞死后 best 变 10、localStorage 的 snake.best 写入 10，重开一局最高分仍显示 10 => 计分正确 + 局末写盘 => score 110。[T6 实测] 白色蛇眼坐标随方向改变 => 眼睛跟随转向；撞死后整块画布出现红色叠加（主色实测由 rgb(13,28,18) 变为约 rgb(31,30,21)）=> 死亡闪屏生效；[静态判定] hsl 渐变蛇身且尾节逐节缩小、食物带发光/高光/果梗与呼吸脉冲、进食 14 颗带重力与衰减的粒子、分数 pop 动画 => 进食与死亡都有反馈 => vis 150。[T7 静态+实测] 进食与死亡分别调用 WebAudio 合成音，全程无音频异常 => sfx 100。[T9 实测] 全程 0 条未捕获异常；遮罩在 .screen（position:relative）内部，空格暂停后 2.2 秒蛇头不动、再按恢复推进，死亡后「再来一局」可重开、分数归 0 最高分保留 => rob 90。[T10 实测] 画布按 devicePixelRatio 设置 backing 并 setTransform，同时挂 ResizeObserver 与 window resize；把 .screen 宽度从 514 改到 300px 后画布 backing 实测同步变 294 => adp 60。",
+      subs: { boot: 200, ctrl: 55, rule: 45, pace: 125, score: 110, vis: 150, sfx: 100, rob: 90, adp: 60 },
+      axes: { play: 300, feel: 235, show: 250, done: 150 },
+      defects: ["TAIL_COLLISION"]
+    },
+    note: "打开是台街机样子的机器，吃苹果会炸出小光点、分数会弹一下，撞死时整屏泛红。速度和等级会随分数往上走，最高分关掉页面也还在。",
+    tags: ["可玩", "音效", "加速节奏"]
   }
 ];
