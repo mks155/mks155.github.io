@@ -12,52 +12,6 @@
 //       boot=0 的产物除boot 外一律 0 分（见 rubric.js 的 zeroRule），总分即 0。
 window.SNAKE_LLM_MODELS = [
   {
-    id: "mimo-v2.6-q8",
-    name: "MiMo-V2.6-Distill-Qwen-9B",
-    file: "models/mimo-v2.6-distill-qwen-9b-q8_0.html",
-    family: "MiMo",
-    quant: "Q8_0",
-    params: "9B",
-    backend: "Unsloth Desktop",
-    tps: 57.4,
-    uploadedAt: "2026-09-22",
-    review: {
-      rubric: "1.0",
-      score: 900,
-      grade: "S",
-      verdict: "可玩",
-      evidence: "[T1b 复评实测] 无输入采样 6 秒仅变化 1 次；逐个尝试可达控件后，'click:btn(开始游戏)' 可启动（该按钮 128x42 过命中测试），复测 25 次变化、首次 25ms、间隔 22ms（rAF 重绘帧率）=> 生存测试通过。注：产物自带的 .chip 是难度选择而非开始按钮，按它不会启动。[T2 实测] 难度切换 chip 5 个均 50x28 或 74x28 且可达；（该结论已作废：那是选择器子串误命中，这些 id 在产物中并不存在）[T1 实测] 无输入画面即变化 => 自动开局；[T3 实测] 方向键/WASD/屏幕方向键/滑动四路均可用 => ctrl 90；[T4 实测] 拒绝 180° 反转；[T8 实测] 分数、最高分实时更新且写入 localStorage；[T7 实测] 吃到与死亡均有音效；[T9 实测] 无未捕获异常；[静态判定] 主循环把绘制放在状态判断之后，未开局时画布透明（MENU_NO_DRAW），且遮罩定位错位 => rob 45；pace 105 依据「有 3 档难度但局内不加速」；vis 115 依据「造型精细但死亡无反馈」。ctrl 90 的最终结论（含一次误判的更正记录）：[A 实测] 屏幕方向键在 420px 窄视口下实测有效 —— .dpad 的 up/down/left/right 四个按钮均 44x44、display:block、elementFromPoint 命中测试通过；不操作时蛇撞右墙（baselineWall=right），点击 .dpad .down 后蛇改为撞下墙（dpadDown=bottom），方向确实被改变 => 屏幕方向键通路成立。[A 实测] 键盘通路成立：ArrowDown 派发后撞下墙（bottom）；源码 keydown 同时比对 arrowup/arrowdown/arrowleft/arrowright 与 w/a/s/d。[N 实测] canvas 绑定 touchstart/touchend => 滑动通路成立。三路全通 => ctrl 90。更正记录：本轮曾一度把 ctrl 下调到 55，理由是「全文没有 pointerdown 绑定」。该推理有双重错误 —— 其一，grep 的是 id='up' 而产物用的是 class='up'，导致查询落空；其二，该产物的方向键用的是 click 而非 pointerdown（第 268 行 querySelectorAll('.dpad button')），用事件类型缺失去否定元素存在是无效推理。此外 dpad 受 @media(max-width:560px) 控制，仅窄屏显示，1280px 视口下测不到属正常响应式行为、不是缺陷。同门 Q4_K_M 则确实用 pointerdown 接线（queueDir(DIRS[b.dataset.d])），但其方向键属性值与查表键名不一致会抛 TypeError，故它的 ctrl 为 55。",
-      subs: { boot: 200, ctrl: 90, rule: 60, pace: 105, score: 125, vis: 115, sfx: 100, rob: 45, adp: 60 },
-      axes: { play: 350, feel: 230, show: 215, done: 105 },
-      defects: ["MENU_NO_DRAW", "NO_FX_ON_DEATH", "DEAD_CODE"]
-    },
-    note: "有难度三档和穿墙模式可选，吃到食物有音效和粒子效果。开局前棋盘是空白的，要点开始才画出来。",
-    tags: ["可玩", "难度切换", "规则切换", "音效"]
-  },
-  {
-    id: "mimo-v2.6-q4",
-    name: "MiMo-V2.6-Distill-Qwen-9B",
-    file: "models/mimo-v2.6-distill-qwen-9b-q4_k_m.html",
-    family: "MiMo",
-    quant: "Q4_K_M",
-    params: "9B",
-    backend: "Unsloth Desktop",
-    tps: 72.8,
-    uploadedAt: "2026-09-22",
-    review: {
-      rubric: "1.0",
-      score: 845,
-      grade: "A",
-      verdict: "可玩",
-      evidence: "[T1b 复评实测] 无输入采样 6 秒无变化；'click:ovBtn(开始游戏)'（148x48 过命中测试）可启动，复测 5 次变化、首次 68ms、间隔均值 123ms => 生存测试通过。[T2 实测] 屏幕方向键 up/left/down/right 实测均为 0x0、不可达。[T1 实测] 自动开局；[T3 实测] 屏幕方向键四个全点不动且抛 TypeError（方向键属性值与查表键名不一致，取到 undefined 后解引用 .x/.y），键盘与滑动可用 => ctrl 55；[T5 实测] 间隔随分数下降且确实生效 => pace 125；[T8 实测] 计分与最高分均正确并落盘；[T9 实测] 方向键路径抛未捕获异常 => rob 20；[T10 实测] 有 DPR 适配但无 resize 监听 => adp 45。ctrl 55 的证据强度：[N] 本轮实测 ovBtn 148x48 可达并可启动；屏幕方向键 up/left/down/right 全部 0x0 不可达；touchstart/touchend 已绑定 => 键盘 + 滑动两路可用、屏幕方向键通路不存在，故 55；[S] 方向键抛 TypeError 的结论来自源码与原始评测，本轮未复现该异常。",
-      subs: { boot: 200, ctrl: 55, rule: 60, pace: 125, score: 125, vis: 115, sfx: 100, rob: 20, adp: 45 },
-      axes: { play: 315, feel: 250, show: 215, done: 65 },
-      defects: ["DPAD_THROWS", "OVERLAY_ANCHOR", "NO_RESIZE", "NO_FX_ON_DEATH", "DEAD_CODE"]
-    },
-    note: "分数越高蛇跑得越快，吃到食物有加分浮字和音效，最高分也记得住。屏幕方向键四个全点不动，点了直接报错，手机上玩不了。",
-    tags: ["可玩", "加速节奏", "移动端失效"]
-  },
-  {
     id: "swift-1.5-qwen3.8-27b",
     name: "Swift-1.5-Qwen3.8-27B",
     file: "models/swift-1.5-qwen3.8-27b-iq2_s-mtp.html",
