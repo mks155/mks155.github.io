@@ -953,5 +953,28 @@ window.SNAKE_LLM_MODELS = [
     },
     note: "打开是台街机样子的机器，吃苹果会炸出小光点、分数会弹一下，撞死时整屏泛红。速度和等级会随分数往上走，最高分关掉页面也还在。",
     tags: ["可玩", "音效", "加速节奏"]
+  },
+  {
+    id: "qwen4-35b-a3b-iq1_s-extra-high",
+    name: "Qwen4-35B-A3B (Extra High)",
+    file: "models/Qwen4-35B-A3B-GGUF · UD-IQ1_S(Extra High)-132.8.html",
+    family: "Qwen4",
+    quant: "UD-IQ1_S",
+    params: "35B-A3B",
+    backend: "Unsloth Desktop",
+    tps: 132.8,
+    uploadedAt: "2026-12-04",
+    review: {
+      rubric: "1.0",
+      score: 870,
+      grade: "A",
+      verdict: "可玩",
+      evidence: "[T1 实测] 载入后蛇不动（食物呼吸脉冲会让画布逐帧重绘，但蛇头 600ms 内不位移）=> 不自动开局；[T2 实测] 遮罩内「开始游戏」92x37、elementFromPoint 命中自身 => 可达；点击后开始逐格推进 => boot 200。[T1b 实测] 点击后 1.6 秒画面变化 78 次、首次 22ms（rAF 逐帧重绘，主循环步长 tickMs()=175ms；本轮浏览器窗口被遮挡、rAF 被限到 1fps，测试时用 setTimeout 垫片驱动主循环，未改动产物）=> 生存测试通过。[T3 实测] 方向键与 WASD 逐键实测：ArrowUp/w 向上、ArrowDown/s 向下、ArrowLeft/a 向左、ArrowRight/d 向右，均推进到对应方向；屏幕方向键只在触屏设备显示（body.touch 时 .dpad 为 flex），补上该状态后四个 58x52 按钮派发 pointerdown 均生效；[T3 实测] 构造 TouchEvent 滑动则错乱：上滑、下滑后蛇仍向右，左滑后蛇头改为向下 —— 横竖轴分支写反，滑动方向不可用 => 按「键盘 + 屏幕方向键」计 ctrl 70。[T4 实测] 朝上推进时派发 ArrowDown，蛇头继续向上未判死 => 180° 被拒；撞墙实测弹出 GAME OVER；[静态判定] 食物从全部空格枚举生成、不会压身；自撞写成 limit=body.length-1 但循环条件为 i<=limit，尾节仍被算进碰撞集 => TAIL_COLLISION，错一项 => rule 45。[T5 实测] 逐步喂食到 50 分：40 分以下步间隔中位数 177ms，升到 Lv.2 后中位数 157ms（源码 tickMs=max(55,175-floor(score/40)*12)，主循环每帧重读）=> 随分数渐进加速 => pace 125。[T8 实测] 吃到食物分数 0→10→20→30、长度 5→8→11；撞死后最高分 30 并写入 localStorage 的 snake_best_v2，刷新后仍显示 30 => 计分正确 + 局末写盘 => score 110。[T6 实测+静态] 双色棋盘、蛇身 hsl 逐节渐变 + 圆角、蛇头带随方向偏移的双眼与发光、食物脉动外圈 + 高光、撞死后 180ms 红色闪屏；进食只有音效、没有画面动画 => vis 85。[T7 实测] 音效默认关闭，点「音效：关」打开后进食与死亡都触发 WebAudio（探针统计 AudioContext 1 个、oscillator 12 次），无音频异常 => sfx 100。[T9 实测] 全程 0 条未捕获异常；遮罩在 .stage（position:relative）内，P/空格暂停后蛇头 700ms 不动并显示「已暂停」，再按恢复推进；R 与「重开」可用 => rob 90。[T10 实测+静态] 启动时按 devicePixelRatio 设 backing 并 setTransform，但全文无 resize 监听；把 .wrap 宽度改到 320px、窗口 resize 后画布 backing 仍 480，只靠 CSS 缩放 => adp 45。",
+      subs: { boot: 200, ctrl: 70, rule: 45, pace: 125, score: 110, vis: 85, sfx: 100, rob: 90, adp: 45 },
+      axes: { play: 315, feel: 235, show: 185, done: 135 },
+      defects: ["TAIL_COLLISION", "NO_RESIZE"]
+    },
+    note: "棋盘是双色格，撞死会闪红，还能切换撞墙和穿墙，点开音效后进食和撞死都有声。手机上的滑动方向是反的，上滑完全没反应。",
+    tags: ["可玩", "音效", "规则切换"]
   }
 ];
