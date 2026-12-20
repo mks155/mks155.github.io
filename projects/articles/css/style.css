@@ -6,11 +6,21 @@
  *   文章列表卡片 / 阅读态工具条 / markdown 正文排版
  * ============================================================ */
 
-/* ---------- 列表卡片 ---------- */
+/* ---------- 文章列表 / 卡片 ---------- */
 .art-list {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
   gap: 16px;
+}
+
+/* 列表模式：单列纵向排列 */
+.art-list.list-mode {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+.art-list.list-mode .art-card:hover {
+  transform: none;
 }
 
 .art-card {

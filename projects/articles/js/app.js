@@ -7,6 +7,7 @@
 
   var listEl = document.getElementById("articles-list");
   var cardsEl = document.getElementById("art-cards");
+  var viewToggle = document.getElementById("view-toggle");
   var readerEl = document.getElementById("reader");
   var readerBody = document.getElementById("reader-body");
   var readerTitle = document.getElementById("reader-title");
@@ -14,6 +15,33 @@
   var readerTags = document.getElementById("reader-tags");
   var countEl = document.getElementById("article-count");
   var lastEl = document.getElementById("last-updated");
+
+  var VIEW_KEY = "articles_view";
+
+  function loadView() {
+    try { return localStorage.getItem(VIEW_KEY) === "grid" ? "grid" : "list"; }
+    catch (e) { return "list"; }
+  }
+  function saveView(v) {
+    try { localStorage.setItem(VIEW_KEY, v); } catch (e) { /* 忽略 */ }
+  }
+
+  function setView(view) {
+    var isList = view === "list";
+    if (cardsEl) cardsEl.classList.toggle("list-mode", isList);
+
+    if (viewToggle) {
+      viewToggle.dataset.mode = isList ? "list" : "grid";
+      var label = viewToggle.querySelector(".view-label");
+      if (label) label.textContent = isList ? "列表" : "卡片";
+      var nextName = isList ? "卡片" : "列表";
+      viewToggle.title = "切换到" + nextName;
+      viewToggle.setAttribute("aria-label", "当前" + (isList ? "列表" : "卡片") + "，点击切换到" + nextName);
+      viewToggle.setAttribute("aria-pressed", String(isList));
+    }
+
+    saveView(view);
+  }
 
   var escapeHtml = window.MD ? window.MD.escapeHtml : function (s) { return String(s == null ? "" : s); };
 
@@ -155,8 +183,15 @@
 
   window.addEventListener("popstate", routeFromHash);
 
+  if (viewToggle) {
+    viewToggle.addEventListener("click", function () {
+      setView(cardsEl && cardsEl.classList.contains("list-mode") ? "grid" : "list");
+    });
+  }
+
   if (countEl) countEl.textContent = String(articles.length);
   renderList();
+  setView(loadView());
   renderLastUpdated();
   routeFromHash();
 })();

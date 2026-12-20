@@ -46,7 +46,7 @@
     <div class="toolbar">
       <h2>SCRIPTS <em>LIST</em></h2>
       <div class="view-group" role="group" aria-label="展示方式">
-        <button class="tab-btn view-toggle" type="button" id="view-toggle" data-mode="grid" title="切换到列表" aria-label="当前卡片，点击切换到列表">
+        <button class="tab-btn view-toggle" type="button" id="view-toggle" data-mode="list" title="切换到卡片" aria-label="当前列表，点击切换到卡片" aria-pressed="true">
           <svg class="ic ic-grid" viewBox="0 0 24 24" aria-hidden="true">
             <rect x="3" y="3" width="7.5" height="7.5" rx="1.6"></rect>
             <rect x="13.5" y="3" width="7.5" height="7.5" rx="1.6"></rect>
@@ -58,15 +58,15 @@
             <rect x="3" y="9.9" width="18" height="4.2" rx="1.6"></rect>
             <rect x="3" y="15.3" width="18" height="4.2" rx="1.6"></rect>
           </svg>
-          <span class="view-label">卡片</span>
+          <span class="view-label">列表</span>
         </button>
       </div>
     </div>
 
-    <section class="cards" id="cards" aria-label="脚本列表"></section>
+    <section class="cards list-mode" id="cards" aria-label="脚本列表"></section>
   </div>
 
   <script src="js/data.js?v=6"></script>
-  <script src="js/app.js?v=7"></script>
+  <script src="js/app.js?v=8"></script>
 </body>
 </html>

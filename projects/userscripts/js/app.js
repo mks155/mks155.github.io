@@ -9,7 +9,7 @@
   var countEl = document.getElementById("script-count");
   var viewToggle = document.getElementById("view-toggle");
 
-  var VIEW_KEY = "userscripts_view";
+  var VIEW_KEY = "userscripts_view_v2";
 
   function escapeHtml(str) {
     return String(str == null ? "" : str)
@@ -21,8 +21,8 @@
   }
 
   function loadView() {
-    try { return localStorage.getItem(VIEW_KEY) === "list" ? "list" : "grid"; }
-    catch (e) { return "grid"; }
+    try { return localStorage.getItem(VIEW_KEY) === "grid" ? "grid" : "list"; }
+    catch (e) { return "list"; }
   }
   function saveView(v) {
     try { localStorage.setItem(VIEW_KEY, v); } catch (e) { /* 忽略 */ }

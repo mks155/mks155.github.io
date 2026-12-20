@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>贪吃蛇</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #14161a;
+    color: #e8eaf0;
+    font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  h1 { margin: 0 0 12px; font-size: 28px; letter-spacing: 4px; }
+  .hud { margin-bottom: 12px; font-size: 18px; }
+  canvas {
+    background: #0f1115;
+    border: 2px solid #3a3f4b;
+    border-radius: 6px;
+    display: block;
+  }
+  .tip { margin-top: 12px; font-size: 14px; color: #9aa0ad; }
+</style>
+</head>
+<body>
+<h1>贪吃蛇</h1>
+<div class="hud">得分：<span id="score">0</span>　最高：<span id="high">0</span></div>
+<canvas id="game" width="400" height="400"></canvas>
+<div class="tip">方向键 / WASD 控制移动，吃食物加分，撞墙或咬到自己则结束。按 R 或任意方向键可重新开始。</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var canvas = document.getElementById('game');
+  var ctx = canvas.getContext('2d');
+  var COLS = 20;
+  var ROWS = 20;
+  var CELL = canvas.width / COLS; // 20
+
+  // 游戏状态
+  var snake;          // [{x,y}, ...] 头部在 index 0
+  var dir;            // 当前方向 {x,y}
+  var nextDir;        // 等待应用的新方向
+  var food;
+  var score = 0;
+  var gameOver = false;
+  var speed = 150;    // 每 tick 间隔 ms
+  var timer = null;
+
+  var scoreEl = document.getElementById('score');
+  var highEl = document.getElementById('high');
+
+  // 读取最高分
+  var high = 0;
+  try { high = parseInt(localStorage.getItem('snakeHigh'), 10) || 0; } catch (e) {}
+  highEl.textContent = high;
+
+  function resetGame() {
+    snake = [{ x: 8, y: 10 }, { x: 7, y: 10 }, { x: 6, y: 10 }];
+    dir = { x: 1, y: 0 };
+    nextDir = dir;
+    score = 0;
+    gameOver = false;
+    spawnFood();
+    if (timer) clearInterval(timer);
+    timer = setInterval(tick, speed);
+    draw();
+  }
+
+  function spawnFood() {
+    // 在空白格子中随机生成一个食物
+    var free = [];
+    for (var x = 0; x < COLS; x++) {
+      for (var y = 0; y < ROWS; y++) {
+        if (!snake.some(function (s) { return s.x === x && s.y === y; })) {
+          free.push({ x: x, y: y });
+        }
+      }
+    }
+    if (free.length === 0) { // 没有空格，直接结束（理论上不会发生）
+      food = null;
+      return;
+    }
+    food = free[Math.floor(Math.random() * free.length)];
+  }
+
+  function setSpeed() {
+    clearInterval(timer);
+    speed = Math.max(60, speed - 5);
+    timer = setInterval(tick, speed);
+  }
+
+  function tick() {
+    if (gameOver) return;
+    dir = nextDir;
+
+    // 计算新头部
+    var head = { x: snake[0].x + dir.x, y: snake[0].y + dir.y };
+
+    // 撞墙
+    if (head.x < 0 || head.x >= COLS || head.y < 0 || head.y >= ROWS) {
+      endGame();
+      return;
+    }
+
+    // 是否吃食物
+    var willEat = food && head.x === food.x && head.y === food.y;
+
+    // 自撞检测：若不吃食物，尾巴会移动，所以排除尾巴
+    var body = willEat ? snake : snake.slice(0, snake.length - 1);
+    for (var i = 0; i < body.length; i++) {
+      if (body[i].x === head.x && body[i].y === head.y) {
+        endGame();
+        return;
+      }
+    }
+
+    // 移动
+    snake.unshift(head);
+    if (willEat) {
+      score++;
+      scoreEl.textContent = score;
+      spawnFood();
+      if (score % 5 === 0) setSpeed(); // 每吃 5 个加快
+    } else {
+      snake.pop();
+    }
+
+    draw();
+  }
+
+  function endGame() {
+    gameOver = true;
+    if (timer) clearInterval(timer);
+    var best = high;
+    if (score > best) {
+      best = score;
+      try { localStorage.setItem('snakeHigh', String(best)); } catch (e) {}
+      high = best;
+      highEl.textContent = best;
+    }
+    draw(); // 最后一次绘制
+  }
+
+  // 绘制
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // 网格（可选）
+    ctx.strokeStyle = 'rgba(255,255,255,0.04)';
+    ctx.lineWidth = 1;
+    for (var x = 0; x <= COLS; x++) {
+      ctx.beginPath(); ctx.moveTo(x * CELL, 0); ctx.lineTo(x * CELL, canvas.height); ctx.stroke();
+    }
+    for (var y = 0; y <= ROWS; y++) {
+      ctx.beginPath(); ctx.moveTo(0, y * CELL); ctx.lineTo(canvas.width, y * CELL); ctx.stroke();
+    }
+
+    // 食物
+    if (food) {
+      ctx.fillStyle = '#ff4d4f';
+      ctx.beginPath();
+      ctx.arc(food.x * CELL + CELL / 2, food.y * CELL + CELL / 2, CELL / 2 - 2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // 蛇
+    for (var i = 0; i < snake.length; i++) {
+      var s = snake[i];
+      // 头部更亮
+      ctx.fillStyle = i === 0 ? '#7CFC00' : '#3cb371';
+      ctx.fillRect(s.x * CELL + 1, s.y * CELL + 1, CELL - 2, CELL - 2);
+    }
+  }
+
+  // 键盘控制
+  var keyMap = {
+    'ArrowUp': { x: 0, y: -1 },
+    'ArrowDown': { x: 0, y: 1 },
+    'ArrowLeft': { x: -1, y: 0 },
+    'ArrowRight': { x: 1, y: 0 },
+    'w': { x: 0, y: -1 },
+    's': { x: 0, y: 1 },
+    'a': { x: -1, y: 0 },
+    'd': { x: 1, y: 0 },
+    'W': { x: 0, y: -1 },
+    'S': { x: 0, y: 1 },
+    'A': { x: -1, y: 0 },
+    'D': { x: 1, y: 0 }
+  };
+
+  function changeDir(d) {
+    // 禁止 180 度反转（相对当前 dir）
+    if (d.x === -dir.x && d.y === -dir.y) return;
+    nextDir = d;
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (keyMap.hasOwnProperty(e.key)) {
+      e.preventDefault();
+      if (gameOver) {
+        resetGame(); // 结束后按任意方向键重新开始
+      } else {
+        changeDir(keyMap[e.key]);
+      }
+    } else if (e.key === 'r' || e.key === 'R') {
+      resetGame();
+    }
+  });
+
+  // 开始游戏
+  resetGame();
+})();
+</script>
+</body>
+</html>

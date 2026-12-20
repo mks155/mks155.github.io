@@ -34,9 +34,9 @@
   // 默认：上传时间降序（最新的排在最前）。
   let sortKey = "time";
   let sortDesc = true;
-  let viewState = "grid";
+  let viewState = "list";
   // 进入专注试玩前的视图，退出时回到这里而不是硬编码回卡片墙
-  let viewBeforePlayer = "grid";
+  let viewBeforePlayer = "list";
   let currentId = null;
 
   function ordered() {
@@ -54,7 +54,7 @@
   // 工具栏控件布局换过一版（排序维度从按钮组改成下拉、视图切换并成单按钮），
   // 旧版存档里的字段名已对不上，这里按版本号整体作废，避免读到半新半旧的状态。
   const PREFS_KEY = "snake_bench_prefs";
-  const PREFS_VERSION = 2;
+  const PREFS_VERSION = 3;
 
   function loadPrefs() {
     try {
@@ -140,8 +140,18 @@
     return "";
   }
 
+  function quantLabel(m) {
+    if (!m.quant) return m.thinkingDepth || "";
+    return m.thinkingDepth ? m.quant + "(" + m.thinkingDepth + ")" : m.quant;
+  }
+
+  function modelTitle(m) {
+    const bits = [m.name, quantLabel(m)].filter(Boolean);
+    return bits.join(" · ");
+  }
+
   function shortLabel(m) {
-    const bits = [m.params, m.quant].filter(Boolean);
+    const bits = [m.params, quantLabel(m)].filter(Boolean);
     return bits.join(" · ") || "LOCAL";
   }
 
@@ -215,7 +225,7 @@
     <span class="preview-hint">预览</span>
     <iframe
       src="${src}"
-      title="${escapeHtml(m.name)} 预览"
+      title="${escapeHtml(modelTitle(m))} 预览"
       loading="lazy"
       tabindex="-1"
       scrolling="no"
@@ -226,7 +236,7 @@
     <div class="card-head">
       <div class="card-id">
         <div class="card-cat">${escapeHtml(m.family || "LOCAL LLM")}</div>
-        <h3>${escapeHtml(m.name)}${m.quant ? " · " + escapeHtml(m.quant) : ""}</h3>
+        <h3>${escapeHtml(modelTitle(m))}</h3>
         ${uploadMeta}
       </div>
       <a
@@ -324,7 +334,7 @@
     currentId = m.id;
     const src = encodeURI(m.file);
     const uploaded = formatUploadDate(m.uploadedAt);
-    nameEl.textContent = m.name + (m.quant ? " · " + m.quant : "");
+    nameEl.textContent = modelTitle(m);
     pathEl.textContent = uploaded ? m.file + " · 上传 " + uploaded : m.file;
     if (downloadLink) {
       downloadLink.href = src;
@@ -365,8 +375,7 @@
       playerSelect.innerHTML = list
         .map((m) => {
           const r = m.review || {};
-          const bits = [m.name];
-          if (m.quant) bits.push(m.quant);
+          const bits = [modelTitle(m)];
           if (typeof r.score === "number") bits.push(r.score + " 分");
           return '<option value="' + escapeHtml(m.id) + '">' + escapeHtml(bits.join(" · ")) + "</option>";
         })
