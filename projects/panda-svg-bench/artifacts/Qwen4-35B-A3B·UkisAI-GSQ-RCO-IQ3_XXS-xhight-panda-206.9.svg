@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8ecae6"/>
+      <stop offset="1" stop-color="#d7f0f7"/>
+    </linearGradient>
+    <linearGradient id="boiler" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3d5069"/>
+      <stop offset="1" stop-color="#22303f"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 天空 / 太阳 -->
+  <rect width="800" height="450" fill="url(#sky)"/>
+  <circle cx="690" cy="80" r="38" fill="#ffd166"/>
+
+  <!-- 远山（慢速视差） -->
+  <g fill="#a8c7bb">
+    <animateTransform attributeName="transform" type="translate"
+        from="0 0" to="-800 0" dur="20s" repeatCount="indefinite"/>
+    <g>
+      <path d="M-100 355 L60 250 L230 355 Z"/><path d="M250 355 L430 220 L610 355 Z"/>
+      <path d="M600 355 L760 265 L900 355 Z"/>
+    </g>
+    <g transform="translate(800,0)">
+      <path d="M-100 355 L60 250 L230 355 Z"/><path d="M250 355 L430 220 L610 355 Z"/>
+      <path d="M600 355 L760 265 L900 355 Z"/>
+    </g>
+  </g>
+
+  <!-- 草地 -->
+  <rect y="350" width="800" height="100" fill="#7cb342"/>
+
+  <!-- 树（中速视差） -->
+  <g fill="#2e7d32">
+    <animateTransform attributeName="transform" type="translate"
+        from="0 0" to="-800 0" dur="6s" repeatCount="indefinite"/>
+    <g>
+      <path d="M60 350 L95 270 L130 350 Z"/><rect x="88" y="345" width="14" height="18" fill="#5d4037"/>
+      <path d="M300 350 L340 255 L380 350 Z"/><rect x="332" y="345" width="16" height="20" fill="#5d4037"/>
+      <path d="M620 350 L655 285 L690 350 Z"/><rect x="648" y="345" width="14" height="18" fill="#5d4037"/>
+    </g>
+    <g transform="translate(800,0)">
+      <path d="M60 350 L95 270 L130 350 Z"/><rect x="88" y="345" width="14" height="18" fill="#5d4037"/>
+      <path d="M300 350 L340 255 L380 350 Z"/><rect x="332" y="345" width="16" height="20" fill="#5d4037"/>
+      <path d="M620 350 L655 285 L690 350 Z"/><rect x="648" y="345" width="14" height="18" fill="#5d4037"/>
+    </g>
+  </g>
+
+  <!-- 路基 + 枕木（快速滚动） -->
+  <rect y="352" width="800" height="26" fill="#6d4c41"/>
+  <g fill="#4e342e">
+    <animateTransform attributeName="transform" type="translate"
+        from="0 0" to="-40 0" dur="0.3s" repeatCount="indefinite"/>
+    <rect x="-40" y="356" width="18" height="18"/><rect x="0" y="356" width="18" height="18"/>
+    <rect x="40" y="356" width="18" height="18"/><rect x="80" y="356" width="18" height="18"/>
+    <rect x="120" y="356" width="18" height="18"/><rect x="160" y="356" width="18" height="18"/>
+    <rect x="200" y="356" width="18" height="18"/><rect x="240" y="356" width="18" height="18"/>
+    <rect x="280" y="356" width="18" height="18"/><rect x="320" y="356" width="18" height="18"/>
+    <rect x="360" y="356" width="18" height="18"/><rect x="400" y="356" width="18" height="18"/>
+    <rect x="440" y="356" width="18" height="18"/><rect x="480" y="356" width="18" height="18"/>
+    <rect x="520" y="356" width="18" height="18"/><rect x="560" y="356" width="18" height="18"/>
+    <rect x="600" y="356" width="18" height="18"/><rect x="640" y="356" width="18" height="18"/>
+    <rect x="680" y="356" width="18" height="18"/><rect x="720" y="356" width="18" height="18"/>
+    <rect x="760" y="356" width="18" height="18"/><rect x="800" y="356" width="18" height="18"/>
+  </g>
+  <rect y="360" width="800" height="4" fill="#b0bec5"/>
+  <rect y="372" width="800" height="4" fill="#b0bec5"/>
+
+  <!-- ===== 火车（整体轻微颠簸） ===== -->
+  <g>
+    <animateTransform attributeName="transform" type="translate"
+        values="0 0; 0 -2; 0 0; 0 1; 0 0" dur="0.6s" repeatCount="indefinite"/>
+
+    <!-- 烟囱冒烟 -->
+    <g fill="#ffffff">
+      <circle cx="545" cy="212" r="6" opacity="0">
+        <animate attributeName="cy" values="212;150;105" dur="2.4s" begin="0s" repeatCount="indefinite"/>
+        <animate attributeName="cx" values="545;505;465" dur="2.4s" begin="0s" repeatCount="indefinite"/>
+        <animate attributeName="r" values="6;16;26" dur="2.4s" begin="0s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0.85;0" dur="2.4s" begin="0s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="545" cy="212" r="6" opacity="0">
+        <animate attributeName="cy" values="212;150;105" dur="2.4s" begin="-0.6s" repeatCount="indefinite"/>
+        <animate attributeName="cx" values="545;500;455" dur="2.4s" begin="-0.6s" repeatCount="indefinite"/>
+        <animate attributeName="r" values="6;15;24" dur="2.4s" begin="-0.6s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0.8;0" dur="2.4s" begin="-0.6s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="545" cy="212" r="6" opacity="0">
+        <animate attributeName="cy" values="212;155;110" dur="2.4s" begin="-1.2s" repeatCount="indefinite"/>
+        <animate attributeName="cx" values="545;495;445" dur="2.4s" begin="-1.2s" repeatCount="indefinite"/>
+        <animate attributeName="r" values="6;17;27" dur="2.4s" begin="-1.2s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0.75;0" dur="2.4s" begin="-1.2s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="545" cy="212" r="6" opacity="0">
+        <animate attributeName="cy" values="212;150;100" dur="2.4s" begin="-1.8s" repeatCount="indefinite"/>
+        <animate attributeName="cx" values="545;508;470" dur="2.4s" begin="-1.8s" repeatCount="indefinite"/>
+        <animate attributeName="r" values="6;14;23" dur="2.4s" begin="-1.8s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0.7;0" dur="2.4s" begin="-1.8s" repeatCount="indefinite"/>
+      </circle>
+    </g>
+
+    <!-- 底盘 -->
+    <rect x="300" y="325" width="285" height="16" rx="4" fill="#546e7a"/>
+    <!-- 锅炉 -->
+    <rect x="340" y="255" width="215" height="72" rx="32" fill="url(#boiler)"/>
+    <rect x="380" y="255" width="8" height="72" fill="#c9a227" opacity="0.7"/>
+    <rect x="450" y="255" width="8" height="72" fill="#c9a227" opacity="0.7"/>
+    <!-- 烟囱 -->
+    <polygon points="528,255 566,255 570,222 524,222" fill="#22303f"/>
+    <rect x="520" y="214" width="54" height="10" rx="4" fill="#c9a227"/>
+    <!-- 汽包 -->
+    <ellipse cx="400" cy="250" rx="22" ry="14" fill="#c9a227"/>
+    <!-- 驾驶室 -->
+    <rect x="298" y="225" width="112" height="102" rx="8" fill="#c0392b"/>
+    <rect x="288" y="211" width="132" height="15" rx="7" fill="#922b21"/>
+    <rect x="322" y="240" width="62" height="40" rx="6" fill="#aed6f1"/>
+    <!-- 车头灯 + 排障器 -->
+    <circle cx="566" cy="292" r="11" fill="#ffe082" stroke="#c9a227" stroke-width="3"/>
+    <polygon points="585,325 625,357 585,357" fill="#e74c3c"/>
+    <polygon points="585,335 605,357 585,357" fill="#f5f5f5"/>
+
+    <!-- 车轮 -->
+    <g>
+      <circle cx="380" cy="335" r="28" fill="#2b3a4a" stroke="#c9a227" stroke-width="4"/>
+      <g stroke="#c9a227" stroke-width="3">
+        <animateTransform attributeName="transform" type="rotate"
+            from="0 380 335" to="360 380 335" dur="1.3s" repeatCount="indefinite"/>
+        <line x1="380" y1="311" x2="380" y2="359"/><line x1="356" y1="335" x2="404" y2="335"/>
+        <line x1="363" y1="318" x2="397" y2="352"/><line x1="397" y1="318" x2="363" y2="352"/>
+      </g>
+      <circle cx="380" cy="335" r="5" fill="#eceff1"/>
+    </g>
+    <g>
+      <circle cx="470" cy="335" r="28" fill="#2b3a4a" stroke="#c9a227" stroke-width="4"/>
+      <g stroke="#c9a227" stroke-width="3">
+        <animateTransform attributeName="transform" type="rotate"
+            from="0 470 335" to="360 470 335" dur="1.3s" repeatCount="indefinite"/>
+        <line x1="470" y1="311" x2="470" y2="359"/><line x1="446" y1="335" x2="494" y2="335"/>
+        <line x1="453" y1="318" x2="487" y2="352"/><line x1="487" y1="318" x2="453" y2="352"/>
+      </g>
+      <circle cx="470" cy="335" r="5" fill="#eceff1"/>
+    </g>
+    <g>
+      <circle cx="545" cy="345" r="17" fill="#2b3a4a" stroke="#c9a227" stroke-width="3"/>
+      <g stroke="#c9a227" stroke-width="3">
+        <animateTransform attributeName="transform" type="rotate"
+            from="0 545 345" to="360 545 345" dur="0.85s" repeatCount="indefinite"/>
+        <line x1="545" y1="330" x2="545" y2="360"/><line x1="530" y1="345" x2="560" y2="345"/>
+      </g>
+    </g>
+
+    <!-- ===== 大熊猫（坐在驾驶室顶上） ===== -->
+    <g>
+      <animateTransform attributeName="transform" type="translate"
+          values="0 0; 0 -3; 0 0" dur="0.9s" repeatCount="indefinite"/>
+      <!-- 腿 -->
+      <ellipse cx="336" cy="208" rx="13" ry="10" fill="#212121"/>
+      <ellipse cx="376" cy="208" rx="13" ry="10" fill="#212121"/>
+      <!-- 身体 -->
+      <ellipse cx="356" cy="190" rx="28" ry="25" fill="#fafafa" stroke="#212121" stroke-width="2"/>
+      <!-- 手臂（右臂轻摆） -->
+      <ellipse cx="331" cy="184" rx="11" ry="14" fill="#212121"/>
+      <g>
+        <animateTransform attributeName="transform" type="rotate"
+            values="0 381 176; -18 381 176; 0 381 176" dur="1.4s" repeatCount="indefinite"/>
+        <ellipse cx="381" cy="184" rx="11" ry="14" fill="#212121"/>
+      </g>
+      <!-- 耳朵 -->
+      <circle cx="334" cy="136" r="11" fill="#212121"/>
+      <circle cx="378" cy="136" r="11" fill="#212121"/>
+      <!-- 头 -->
+      <circle cx="356" cy="157" r="26" fill="#fafafa" stroke="#212121" stroke-width="2"/>
+      <!-- 眼圈 -->
+      <ellipse cx="345" cy="154" rx="9" ry="11" fill="#212121" transform="rotate(-18 345 154)"/>
+      <ellipse cx="367" cy="154" rx="9" ry="11" fill="#212121" transform="rotate(18 367 154)"/>
+      <circle cx="345" cy="153" r="3.5" fill="#fff"/>
+      <circle cx="367" cy="153" r="3.5" fill="#fff"/>
+      <!-- 鼻子和嘴 -->
+      <ellipse cx="356" cy="167" rx="5" ry="4" fill="#212121"/>
+      <path d="M350 173 Q356 179 362 173" fill="none" stroke="#212121" stroke-width="2" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- 速度线 -->
+  <g stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.6">
+    <line x1="700" y1="300" x2="770" y2="300">
+      <animate attributeName="x1" values="780;640" dur="1.2s" repeatCount="indefinite"/>
+      <animate attributeName="x2" values="850;710" dur="1.2s" repeatCount="indefinite"/>
+    </line>
+    <line x1="680" y1="330" x2="740" y2="330">
+      <animate attributeName="x1" values="790;620" dur="1.6s" repeatCount="indefinite"/>
+      <animate attributeName="x2" values="860;690" dur="1.6s" repeatCount="indefinite"/>
+    </line>
+  </g>
+</svg>

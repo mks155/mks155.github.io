@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>大熊猫蒸汽火车</title>
+<style>
+  body {
+    margin: 0; height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    background: #101828;
+  }
+  svg {
+    width: min(96vw, 1100px); height: auto;
+    border-radius: 16px;
+    box-shadow: 0 12px 40px rgba(0,0,0,.45);
+  }
+  @keyframes spin      { to { transform: rotate(360deg); } }
+  @keyframes trainBob  {
+    0%,100% { transform: translateY(0)    rotate(.15deg); }
+    50%     { transform: translateY(-4px) rotate(-.2deg); }
+  }
+  @keyframes pandaBob  {
+    0%,100% { transform: translateY(0)    rotate(1deg); }
+    50%     { transform: translateY(-6px) rotate(-1.5deg); }
+  }
+  @keyframes steam     {
+    0%   { transform: translate(0,0) scale(.5);      opacity: 0; }
+    12%  { opacity: .85; }
+    60%  { transform: translate(-60px,-110px) scale(1.5); opacity: .6; }
+    100% { transform: translate(-140px,-200px) scale(2.3); opacity: 0; }
+  }
+  @keyframes flap      { 0%,100% { transform: rotate(-7deg); } 50% { transform: rotate(9deg); } }
+  @keyframes slide     { to { transform: translateX(-1200px); } }
+  @keyframes slideHill { to { transform: translateX(-1200px); } }
+  @keyframes slideCloud{ to { transform: translateX(-1200px); } }
+  @keyframes slideTree { to { transform: translateX(-1200px); } }
+  @keyframes fly       { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+  @keyframes flicker   { 0%,100% { opacity: .10; } 50% { opacity: .18; } }
+  @keyframes titleBob  { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+  .wheel    { transform-box: fill-box; transform-origin: center; animation: spin .9s  linear infinite; }
+  .wheel-sm { transform-box: fill-box; transform-origin: center; animation: spin .56s linear infinite; }
+
+  .train  { transform-box: fill-box; transform-origin: center; animation: trainBob .45s ease-in-out infinite; }
+  .panda  { transform-box: fill-box; transform-origin: center; animation: pandaBob .45s ease-in-out infinite; }
+
+  .track    { animation: slide 3.16s linear infinite; }
+  .hills    { animation: slideHill 20s linear infinite; }
+  .clouds   { animation: slideCloud 10s linear infinite; }
+  .trees    { animation: slideTree 8s linear infinite; }
+
+  .puff { transform-box: fill-box; transform-origin: center; animation: steam 2.2s linear infinite; }
+  .puff2 { animation-delay: .73s; }
+  .puff3 { animation-delay: 1.46s; }
+
+  .scarf-ribbon { transform-box: fill-box; transform-origin: right center; animation: flap .5s ease-in-out infinite; }
+  .bird { animation: fly 6s ease-in-out infinite; }
+  .b2 { animation-delay: .8s; }
+  .b3 { animation-delay: 1.6s; }
+  .beam { animation: flicker 1s ease-in-out infinite; }
+  .title { animation: titleBob 2s ease-in-out infinite; }
+</style>
+</head>
+<body>
+<svg viewBox="0 0 1200 600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9fd8f2"/>
+      <stop offset="1" stop-color="#eef9ff"/>
+    </linearGradient>
+
+    <g id="cloud">
+      <circle cx="0" cy="0" r="26" fill="#fff"/>
+      <circle cx="28" cy="6" r="19" fill="#fff"/>
+      <circle cx="-28" cy="7" r="17" fill="#fff"/>
+      <circle cx="8" cy="10" r="16" fill="#fff"/>
+    </g>
+
+    <path id="hill" d="M0 470 Q100 395 200 470 Q300 390 400 470 Q500 395 600 470
+                       Q700 390 800 470 Q900 395 1000 470 Q1100 390 1200 470
+                       L1200 520 L0 520 Z" fill="#8fc45f"/>
+
+    <g id="tree">
+      <rect x="-6" y="-40" width="12" height="40" fill="#8d6e63"/>
+      <circle cx="0" cy="-55" r="30" fill="#66bb6a"/>
+      <circle cx="-18" cy="-42" r="20" fill="#66bb6a"/>
+      <circle cx="18" cy="-42" r="20" fill="#66bb6a"/>
+    </g>
+
+    <path id="tuft" d="M0 0 Q-6 -22 -12 -26 M0 0 Q0 -26 -2 -30 M0 0 Q6 -24 12 -28"
+          stroke="#558b2f" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+    <g id="ties">
+      <rect x="5" y="522" width="90" height="12" rx="3" fill="#6d4c41"/>
+      <rect x="105" y="522" width="90" height="12" rx="3" fill="#6d4c41"/>
+      <rect x="205" y="522" width="90" height="12" rx="3" fill="#6d4c41"/>
+      <rect x="305" y="522" width="90" height="12" rx="3" fill="#6d4c41"/>
+      <rect x="405" y="522" width="90" height="12" rx="3" fill="#6d4c41"/>
+      <rect x="505" y="522" width="90" height="12" rx="3" fill="#6d4c41"/>
+      <rect x="605" y="522" width="90" height="12" rx="3" fill="#6d4c41"/>
+      <rect x="705" y="522" width="90" height="12" rx="3" fill="#6d4c41"/>
+      <rect x="805" y="522" width="90" height="12" rx="3" fill="#6d4c41"/>
+      <rect x="905" y="522" width="90" height="12" rx="3" fill="#6d4c41"/>
+      <rect x="1005" y="522" width="90" height="12" rx="3" fill="#6d4c41"/>
+      <rect x="1105" y="522" width="90" height="12" rx="3" fill="#6d4c41"/>
+    </g>
+
+    <path id="bird" d="M-12 0 Q-6 -8 0 0 Q6 -8 12 0" stroke="#546e7a" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </defs>
+
+  <!-- 天空 & 太阳 -->
+  <rect width="1200" height="520" fill="url(#sky)"/>
+  <circle cx="1060" cy="90" r="56" fill="#ffd54f" opacity=".3"/>
+  <circle cx="1060" cy="90" r="42" fill="#ffd54f"/>
+
+  <!-- 远处云层（慢速向后滑） -->
+  <g class="clouds">
+    <use href="#cloud" x="150" y="120"/><use href="#cloud" x="450" y="80"/>
+    <use href="#cloud" x="760" y="150"/><use href="#cloud" x="1050" y="100"/>
+    <use href="#cloud" x="1350" y="120"/><use href="#cloud" x="1650" y="80"/>
+    <use href="#cloud" x="1960" y="150"/><use href="#cloud" x="2250" y="100"/>
+  </g>
+
+  <!-- 飞鸟 -->
+  <g transform="translate(300,180)"><path class="bird"    d="M-12 0 Q-6 -8 0 0 Q6 -8 12 0" stroke="#546e7a" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+  <g transform="translate(520,150)"><path class="bird b2"  d="M-12 0 Q-6 -8 0 0 Q6 -8 12 0" stroke="#546e7a" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+  <g transform="translate(680,205)"><path class="bird b3"  d="M-12 0 Q-6 -8 0 0 Q6 -8 12 0" stroke="#546e7a" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+
+  <!-- 远山（更慢的视差） -->
+  <g class="hills">
+    <use href="#hill"/><use href="#hill" x="1200"/>
+  </g>
+
+  <!-- 草地 -->
+  <rect y="470" width="1200" height="86" fill="#7cb342"/>
+
+  <!-- 中景树 -->
+  <g class="trees">
+    <use href="#tree" x="200" y="470"/><use href="#tree" x="500" y="470"/>
+    <use href="#tree" x="800" y="470"/><use href="#tree" x="1100" y="470"/>
+    <use href="#tree" x="1400" y="470"/><use href="#tree" x="1700" y="470"/>
+    <use href="#tree" x="2000" y="470"/><use href="#tree" x="2300" y="470"/>
+  </g>
+
+  <!-- 路基 & 铁轨 -->
+  <rect y="510" width="1200" height="56" fill="#8d8078"/>
+
+  <!-- 枕木 + 草丛（随列车速度向后滑） -->
+  <g class="track">
+    <use href="#ties"/><use href="#ties" x="1200"/>
+    <use href="#tuft" x="60" y="470"/><use href="#tuft" x="260" y="470"/><use href="#tuft" x="460" y="470"/>
+    <use href="#tuft" x="660" y="470"/><use href="#tuft" x="860" y="470"/><use href="#tuft" x="1060" y="470"/>
+    <use href="#tuft" x="1260" y="470"/><use href="#tuft" x="1460" y="470"/><use href="#tuft" x="1660" y="470"/>
+    <use href="#tuft" x="1860" y="470"/><use href="#tuft" x="2060" y="470"/><use href="#tuft" x="2260" y="470"/>
+  </g>
+  <rect y="528" width="1200" height="6" fill="#5c6b73"/>
+
+  <!-- 车影 -->
+  <ellipse cx="560" cy="552" rx="430" ry="10" fill="#000" opacity=".12"/>
+
+  <!-- 车头灯的光束 -->
+  <polygon class="beam" points="840,338 1200,290 1200,545 840,372" fill="#fff176"/>
+
+  <!-- ============ 蒸汽火车（向右驶去） ============ -->
+  <g class="train">
+    <!-- 车轮：先画，车身遮挡其上 -->
+    <g transform="translate(380,494)"><g class="wheel-sm">
+      <circle r="34" fill="#2f2f2f"/><circle r="26" fill="#424242"/>
+      <g stroke="#1f1f1f" stroke-width="6">
+        <line x1="0" y1="-26" x2="0" y2="26"/><line x1="-22" y1="-13" x2="22" y2="13"/><line x1="-22" y1="13" x2="22" y2="-13"/>
+      </g><circle r="8" fill="#d64545"/>
+    </g></g>
+    <g transform="translate(560,476)"><g class="wheel">
+      <circle r="52" fill="#2f2f2f"/><circle r="44" fill="#424242"/>
+      <g stroke="#1f1f1f" stroke-width="7">
+        <line x1="0" y1="-44" x2="0" y2="44"/><line x1="-38" y1="-22" x2="38" y2="22"/><line x1="-38" y1="22" x2="38" y2="-22"/>
+      </g><circle r="10" fill="#d64545"/>
+    </g></g>
+    <g transform="translate(730,476)"><g class="wheel">
+      <circle r="52" fill="#2f2f2f"/><circle r="44" fill="#424242"/>
+      <g stroke="#1f1f1f" stroke-width="7">
+        <line x1="0" y1="-44" x2="0" y2="44"/><line x1="-38" y1="-22" x2="38" y2="22"/><line x1="-38" y1="22" x2="38" y2="-22"/>
+      </g><circle r="10" fill="#d64545"/>
+    </g></g>
+    <g transform="translate(800,494)"><g class="wheel-sm">
+      <circle r="34" fill="#2f2f2f"/><circle r="26" fill="#424242"/>
+      <g stroke="#1f1f1f" stroke-width="6">
+        <line x1="0" y1="-26" x2="0" y2="26"/><line x1="-22" y1="-13" x2="22" y2="13"/><line x1="-22" y1="13" x2="22" y2="-13"/>
+      </g><circle r="8" fill="#d64545"/>
+    </g></g>
+    <g transform="translate(240,494)"><g class="wheel-sm">
+      <circle r="34" fill="#2f2f2f"/><circle r="26" fill="#424242"/>
+      <g stroke="#1f1f1f" stroke-width="6">
+        <line x1="0" y1="-26" x2="0" y2="26"/><line x1="-22" y1="-13" x2="22" y2="13"/><line x1="-22" y1="13" x2="22" y2="-13"/>
+      </g><circle r="8" fill="#d64545"/>
+    </g></g>
+
+    <!-- 连杆 -->
+    <line x1="560" y1="476" x2="730" y2="476" stroke="#37474f" stroke-width="7"/>
+    <circle cx="560" cy="476" r="6" fill="#d64545"/><circle cx="730" cy="476" r="6" fill="#d64545"/>
+
+    <!-- 煤车（在后方） -->
+    <rect x="150" y="345" width="180" height="125" rx="8" fill="#5d4037"/>
+    <ellipse cx="190" cy="345" rx="30" ry="12" fill="#263238"/>
+    <ellipse cx="265" cy="345" rx="35" ry="14" fill="#263238"/>
+    <rect x="210" y="375" width="60" height="35" rx="4" fill="#8d6e63"/>
+
+    <!-- 锅炉 -->
+    <rect x="490" y="330" width="280" height="140" rx="35" fill="#d64545"/>
+    <line x1="560" y1="335" x2="560" y2="465" stroke="#a93226" stroke-width="4"/>
+    <line x1="640" y1="335" x2="640" y2="465" stroke="#a93226" stroke-width="4"/>
+    <ellipse cx="540" cy="332" rx="24" ry="18" fill="#e53935"/>
+    <ellipse cx="640" cy="332" rx="40" ry="32" fill="#e53935" stroke="#a93226" stroke-width="3"/>
+
+    <!-- 烟囱 -->
+    <path d="M710 335 L716 285 Q718 272 730 272 Q742 272 744 285 L750 335 Z" fill="#333"/>
+    <ellipse cx="730" cy="272" rx="15" ry="5" fill="#555"/>
+
+    <!-- 烟室（车头） -->
+    <rect x="770" y="330" width="60" height="140" rx="10" fill="#c0392b"/>
+    <circle cx="800" cy="400" r="30" fill="#a93226" stroke="#7f1d1d" stroke-width="3"/>
+    <circle cx="800" cy="400" r="10" fill="#7f1d1d"/>
+
+    <!-- 驾驶室 -->
+    <rect x="330" y="285" width="160" height="185" rx="8" fill="#a93226"/>
+    <rect x="322" y="277" width="176" height="14" rx="7" fill="#7f1d1d"/>
+    <rect x="350" y="310" width="120" height="66" rx="6" fill="#bfe3f2" stroke="#7f1d1d" stroke-width="3"/>
+
+    <!-- 车头灯 & 铲车 -->
+    <circle cx="835" cy="350" r="15" fill="#ffd54f" stroke="#8d6e63" stroke-width="4"/>
+    <polygon points="830,470 830,452 915,528 830,528" fill="#3a3a3a"/>
+
+    <!-- 车身下裙板 -->
+    <rect x="340" y="455" width="490" height="24" rx="6" fill="#7f1d1d"/>
+
+    <!-- ============ 大熊猫（坐在驾驶室车顶） ============ -->
+    <g class="panda">
+      <!-- 身体 -->
+      <ellipse cx="410" cy="252" rx="46" ry="50" fill="#fff"/>
+      <!-- 头 -->
+      <circle cx="410" cy="182" r="44" fill="#fff"/>
+      <!-- 耳朵 -->
+      <circle cx="382" cy="150" r="17" fill="#2b2b2b"/>
+      <circle cx="438" cy="150" r="17" fill="#2b2b2b"/>
+      <!-- 黑眼圈 -->
+      <ellipse cx="392" cy="178" rx="12" ry="15" fill="#2b2b2b"/>
+      <ellipse cx="428" cy="178" rx="12" ry="15" fill="#2b2b2b"/>
+      <circle cx="393" cy="179" r="4.5" fill="#fff"/>
+      <circle cx="427" cy="179" r="4.5" fill="#fff"/>
+      <!-- 鼻子 & 嘴 -->
+      <rect x="405" y="200" width="10" height="7" rx="3.5" fill="#2b2b2b"/>
+      <path d="M410 207 Q410 212 415 212" stroke="#2b2b2b" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <!-- 手臂 -->
+      <ellipse cx="454" cy="247" rx="13" ry="22" fill="#2b2b2b" transform="rotate(18 454 247)"/>
+      <ellipse cx="366" cy="247" rx="13" ry="22" fill="#2b2b2b" transform="rotate(-18 366 247)"/>
+      <!-- 脚 -->
+      <ellipse cx="385" cy="296" rx="17" ry="11" fill="#2b2b2b"/>
+      <ellipse cx="432" cy="296" rx="17" ry="11" fill="#2b2b2b"/>
+      <!-- 竹子 -->
+      <line x1="458" y1="240" x2="505" y2="185" stroke="#66bb6a" stroke-width="7" stroke-linecap="round"/>
+      <line x1="468" y1="228" x2="477" y2="233" stroke="#43a047" stroke-width="3"/>
+      <line x1="485" y1="207" x2="494" y2="212" stroke="#43a047" stroke-width="3"/>
+      <ellipse cx="508" cy="180" rx="10" ry="5" fill="#43a047" transform="rotate(-40 508 180)"/>
+      <!-- 红领巾（随风飘动） -->
+      <path d="M380 224 Q410 236 440 224" stroke="#e53935" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <path class="scarf-ribbon" d="M382 226 Q350 218 322 230" stroke="#e53935" stroke-width="8" fill="none" stroke-linecap="round"/>
+    </g>
+
+    <!-- 蒸汽云 -->
+    <circle class="puff"  cx="730" cy="265" r="14" fill="#fff"/>
+    <circle class="puff puff2" cx="730" cy="265" r="14" fill="#fff"/>
+    <circle class="puff puff3" cx="730" cy="265" r="14" fill="#fff"/>
+  </g>
+
+  <!-- 标题 -->
+  <text class="title" x="600" y="60" text-anchor="middle"
+        font-family="'PingFang SC','Microsoft YaHei',sans-serif"
+        font-size="34" font-weight="bold" fill="#5d4037">熊猫号，出发！</text>
+</svg>
+</body>
+</html>

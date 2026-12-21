@@ -1,0 +1,312 @@
+<svg width="900" height="520" viewBox="0 0 900 520" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>大熊猫乘坐蒸汽小火车向前行驶</title>
+
+  <defs>
+    <!-- 天空渐变 -->
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7ecbe8"/>
+      <stop offset="1" stop-color="#e8f7ff"/>
+    </linearGradient>
+
+    <!-- 大车轮（中心在原点） -->
+    <g id="wheelBig">
+      <circle r="36" fill="#263238"/>
+      <circle r="30" fill="#c62828"/>
+      <g stroke="#f9a825" stroke-width="5" stroke-linecap="round">
+        <line x1="0" y1="-27" x2="0" y2="27"/>
+        <line x1="-27" y1="0" x2="27" y2="0"/>
+        <line x1="-19" y1="-19" x2="19" y2="19"/>
+        <line x1="-19" y1="19" x2="19" y2="-19"/>
+      </g>
+      <circle r="9" fill="#f9a825"/>
+      <circle r="3.5" fill="#c62828"/>
+    </g>
+
+    <!-- 云朵 -->
+    <g id="cloud" fill="#ffffff">
+      <ellipse cx="0" cy="0" rx="34" ry="20"/>
+      <ellipse cx="28" cy="-8" rx="24" ry="16"/>
+      <ellipse cx="-28" cy="-6" rx="22" ry="14"/>
+      <ellipse cx="4" cy="-16" rx="20" ry="14"/>
+    </g>
+
+    <!-- 阔叶树 -->
+    <g id="tree1">
+      <rect x="-7" y="-45" width="14" height="45" fill="#6d4c41"/>
+      <circle cx="0" cy="-70" r="32" fill="#66bb6a"/>
+      <circle cx="-22" cy="-55" r="22" fill="#66bb6a"/>
+      <circle cx="22" cy="-55" r="22" fill="#66bb6a"/>
+      <circle cx="-6" cy="-76" r="14" fill="#81c784"/>
+    </g>
+
+    <!-- 松树 -->
+    <g id="tree2">
+      <rect x="-5" y="-32" width="10" height="32" fill="#5d4037"/>
+      <polygon points="0,-122 -30,-68 30,-68" fill="#43a047"/>
+      <polygon points="0,-95 -36,-38 36,-38" fill="#2e7d32"/>
+    </g>
+
+    <!-- 草丛 -->
+    <g id="tuft" stroke="#33691e" stroke-width="3" stroke-linecap="round" fill="none">
+      <path d="M-8,0 Q-9,-10 -12,-14"/>
+      <path d="M0,0 Q0,-12 2,-16"/>
+      <path d="M8,0 Q9,-9 12,-12"/>
+    </g>
+
+    <!-- 熊猫身体裁剪到车窗内 -->
+    <clipPath id="winClip">
+      <rect x="300" y="270" width="115" height="75" rx="10"/>
+    </clipPath>
+  </defs>
+
+  <!-- ===== 背景 ===== -->
+  <rect width="900" height="520" fill="url(#sky)"/>
+
+  <!-- 太阳 -->
+  <g transform="translate(95,85)">
+    <g stroke="#ffca28" stroke-width="5" stroke-linecap="round">
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="60s" repeatCount="indefinite"/>
+      <line x1="0" y1="-48" x2="0" y2="-62"/><line x1="0" y1="48" x2="0" y2="62"/>
+      <line x1="-48" y1="0" x2="-62" y2="0"/><line x1="48" y1="0" x2="62" y2="0"/>
+      <line x1="-34" y1="-34" x2="-44" y2="-44"/><line x1="34" y1="34" x2="44" y2="44"/>
+      <line x1="-34" y1="34" x2="-44" y2="44"/><line x1="34" y1="-34" x2="44" y2="-44"/>
+    </g>
+    <circle r="34" fill="#ffd54f"/>
+    <circle r="26" fill="#ffe082"/>
+  </g>
+
+  <!-- 云（两层视差） -->
+  <g opacity="0.9">
+    <animateTransform attributeName="transform" type="translate" from="0 0" to="-900 0" dur="50s" repeatCount="indefinite"/>
+    <use href="#cloud" transform="translate(150,80)"/>
+    <use href="#cloud" transform="translate(470,115) scale(0.8)"/>
+    <use href="#cloud" transform="translate(760,65) scale(1.1)"/>
+    <use href="#cloud" transform="translate(1050,80)"/>
+    <use href="#cloud" transform="translate(1370,115) scale(0.8)"/>
+    <use href="#cloud" transform="translate(1660,65) scale(1.1)"/>
+  </g>
+  <g opacity="0.55">
+    <animateTransform attributeName="transform" type="translate" from="0 0" to="-900 0" dur="32s" repeatCount="indefinite"/>
+    <use href="#cloud" transform="translate(300,165) scale(0.55)"/>
+    <use href="#cloud" transform="translate(680,150) scale(0.45)"/>
+    <use href="#cloud" transform="translate(1200,165) scale(0.55)"/>
+    <use href="#cloud" transform="translate(1580,150) scale(0.45)"/>
+  </g>
+
+  <!-- 飞鸟 -->
+  <g stroke="#546e7a" stroke-width="2.5" fill="none" stroke-linecap="round">
+    <animateTransform attributeName="transform" type="translate" from="0 0" to="-1150 -30" dur="13s" repeatCount="indefinite"/>
+    <path d="M975,125 q6,-8 12,0 q6,-8 12,0"/>
+    <path d="M1025,150 q5,-7 10,0 q5,-7 10,0"/>
+  </g>
+
+  <!-- 草地与远山 -->
+  <rect y="380" width="900" height="140" fill="#9ccc65"/>
+  <ellipse cx="140" cy="432" rx="260" ry="75" fill="#c5e1a5"/>
+  <ellipse cx="620" cy="445" rx="300" ry="85" fill="#aed581"/>
+
+  <!-- 树林（中景视差） -->
+  <g>
+    <animateTransform attributeName="transform" type="translate" from="0 0" to="-300 0" dur="4s" repeatCount="indefinite"/>
+    <use href="#tree1" transform="translate(40,447)"/>
+    <use href="#tree2" transform="translate(190,447)"/>
+    <use href="#tree1" transform="translate(340,447)"/>
+    <use href="#tree2" transform="translate(490,447)"/>
+    <use href="#tree1" transform="translate(640,447)"/>
+    <use href="#tree2" transform="translate(790,447)"/>
+    <use href="#tree1" transform="translate(940,447)"/>
+    <use href="#tree2" transform="translate(1090,447)"/>
+    <use href="#tree1" transform="translate(1240,447)"/>
+  </g>
+
+  <!-- ===== 铁轨 ===== -->
+  <rect y="445" width="900" height="40" fill="#8d6e63"/>
+  <!-- 枕木（移动） -->
+  <g fill="#4e342e">
+    <animateTransform attributeName="transform" type="translate" from="0 0" to="-55 0" dur="0.5s" repeatCount="indefinite"/>
+    <rect x="-55" y="456" width="24" height="18"/><rect x="0" y="456" width="24" height="18"/>
+    <rect x="55" y="456" width="24" height="18"/><rect x="110" y="456" width="24" height="18"/>
+    <rect x="165" y="456" width="24" height="18"/><rect x="220" y="456" width="24" height="18"/>
+    <rect x="275" y="456" width="24" height="18"/><rect x="330" y="456" width="24" height="18"/>
+    <rect x="385" y="456" width="24" height="18"/><rect x="440" y="456" width="24" height="18"/>
+    <rect x="495" y="456" width="24" height="18"/><rect x="550" y="456" width="24" height="18"/>
+    <rect x="605" y="456" width="24" height="18"/><rect x="660" y="456" width="24" height="18"/>
+    <rect x="715" y="456" width="24" height="18"/><rect x="770" y="456" width="24" height="18"/>
+    <rect x="825" y="456" width="24" height="18"/><rect x="880" y="456" width="24" height="18"/>
+    <rect x="935" y="456" width="24" height="18"/>
+  </g>
+  <!-- 钢轨（静止） -->
+  <rect y="452" width="900" height="6" fill="#546e7a"/>
+  <rect y="452" width="900" height="2" fill="#b0bec5"/>
+
+  <!-- 速度线 -->
+  <g fill="#ffffff">
+    <rect x="150" y="300" width="70" height="5" rx="2.5" opacity="0">
+      <animateTransform attributeName="transform" type="translate" values="0 0;-320 0" dur="0.8s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0.7;0" keyTimes="0;0.3;1" dur="0.8s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="110" y="352" width="55" height="5" rx="2.5" opacity="0">
+      <animateTransform attributeName="transform" type="translate" values="0 0;-320 0" dur="0.8s" begin="-0.27s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0.7;0" keyTimes="0;0.3;1" dur="0.8s" begin="-0.27s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="170" y="396" width="65" height="5" rx="2.5" opacity="0">
+      <animateTransform attributeName="transform" type="translate" values="0 0;-320 0" dur="0.8s" begin="-0.54s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0.7;0" keyTimes="0;0.3;1" dur="0.8s" begin="-0.54s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+
+  <!-- ===== 火车（整体轻微颠簸） ===== -->
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="0 0;0 -3;0 0" dur="0.55s" repeatCount="indefinite"/>
+
+    <!-- 底盘与排障器 -->
+    <rect x="266" y="418" width="452" height="16" rx="4" fill="#263238"/>
+    <polygon points="712,432 752,464 712,464" fill="#8e0000" stroke="#5d0000" stroke-width="2"/>
+
+    <!-- 驾驶室 -->
+    <rect x="270" y="245" width="175" height="185" rx="8" fill="#c62828"/>
+    <rect x="278" y="253" width="159" height="169" rx="6" fill="none" stroke="#f9a825" stroke-width="2" opacity="0.85"/>
+
+    <!-- 车窗（内部暗色） -->
+    <rect x="300" y="270" width="115" height="75" rx="10" fill="#263238"/>
+
+    <!-- ===== 大熊猫（裁剪在车窗内） ===== -->
+    <g clip-path="url(#winClip)">
+      <ellipse cx="357" cy="368" rx="36" ry="26" fill="#212121"/>
+      <!-- 围巾飘带（在头后面） -->
+      <polygon points="344,330 305,316 311,338" fill="#e53935">
+        <animateTransform attributeName="transform" type="rotate"
+          values="0 344 332;-10 344 332;0 344 332;6 344 332;0 344 332" dur="0.9s" repeatCount="indefinite"/>
+      </polygon>
+      <!-- 耳朵 -->
+      <circle cx="331" cy="282" r="11" fill="#212121"/>
+      <circle cx="383" cy="282" r="11" fill="#212121"/>
+      <!-- 头 -->
+      <ellipse cx="357" cy="308" rx="30" ry="27" fill="#fafafa"/>
+      <!-- 眼斑 -->
+      <ellipse cx="345" cy="305" rx="8.5" ry="10.5" fill="#212121" transform="rotate(-14 345 305)"/>
+      <ellipse cx="369" cy="305" rx="8.5" ry="10.5" fill="#212121" transform="rotate(14 369 305)"/>
+      <!-- 眼睛 -->
+      <circle cx="345" cy="303" r="3.8" fill="#ffffff"/>
+      <circle cx="345.8" cy="303" r="2" fill="#212121"/>
+      <circle cx="369" cy="303" r="3.8" fill="#ffffff"/>
+      <circle cx="369.8" cy="303" r="2" fill="#212121"/>
+      <!-- 眨眼 -->
+      <ellipse cx="345" cy="304" rx="8" ry="10" fill="#212121" opacity="0">
+        <animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.46;0.5;0.54;1" dur="4.5s" repeatCount="indefinite"/>
+      </ellipse>
+      <ellipse cx="369" cy="304" rx="8" ry="10" fill="#212121" opacity="0">
+        <animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.46;0.5;0.54;1" dur="4.5s" repeatCount="indefinite"/>
+      </ellipse>
+      <!-- 鼻子、嘴巴、腮红 -->
+      <ellipse cx="357" cy="317" rx="5.5" ry="4" fill="#212121"/>
+      <path d="M348,325 Q357,333 366,325" stroke="#212121" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <circle cx="334" cy="318" r="4.5" fill="#f8bbd0" opacity="0.8"/>
+      <circle cx="380" cy="318" r="4.5" fill="#f8bbd0" opacity="0.8"/>
+      <!-- 围巾 -->
+      <rect x="330" y="332" width="54" height="11" rx="5" fill="#e53935"/>
+    </g>
+
+    <!-- 窗框与爪子 -->
+    <rect x="294" y="343" width="127" height="9" rx="4" fill="#8e0000"/>
+    <rect x="300" y="270" width="115" height="75" rx="10" fill="none" stroke="#f9a825" stroke-width="5"/>
+    <rect x="312" y="340" width="34" height="12" rx="6" fill="#212121"/>
+    <circle cx="316" cy="347" r="8" fill="#212121"/>
+    <rect x="368" y="340" width="34" height="12" rx="6" fill="#212121"/>
+    <circle cx="398" cy="347" r="8" fill="#212121"/>
+
+    <!-- 车顶与旗杆 -->
+    <rect x="256" y="226" width="203" height="24" rx="10" fill="#37474f"/>
+    <rect x="279" y="176" width="4" height="52" fill="#6d4c41"/>
+    <circle cx="281" cy="174" r="4" fill="#f9a825"/>
+    <polygon points="280,180 242,190 280,200" fill="#e53935">
+      <animateTransform attributeName="transform" type="rotate"
+        values="0 280 190;-8 280 190;0 280 190;8 280 190;0 280 190" dur="0.9s" repeatCount="indefinite"/>
+    </polygon>
+
+    <!-- 锅炉 -->
+    <rect x="443" y="318" width="262" height="104" rx="16" fill="#455a64"/>
+    <rect x="443" y="322" width="262" height="7" rx="3.5" fill="#546e7a"/>
+    <rect x="492" y="318" width="7" height="104" fill="#f9a825" opacity="0.9"/>
+    <rect x="552" y="318" width="7" height="104" fill="#f9a825" opacity="0.9"/>
+    <rect x="612" y="318" width="7" height="104" fill="#f9a825" opacity="0.9"/>
+    <path d="M520,320 C520,296 560,296 560,320 Z" fill="#f9a825"/>
+
+    <!-- 烟箱、车灯 -->
+    <rect x="690" y="312" width="28" height="112" rx="8" fill="#37474f"/>
+    <circle cx="704" cy="368" r="10" fill="#263238" stroke="#546e7a" stroke-width="2"/>
+    <rect x="700" y="304" width="8" height="8" fill="#37474f"/>
+    <circle cx="704" cy="299" r="9" fill="#ffd54f" stroke="#f57f17" stroke-width="2"/>
+
+    <!-- 烟囱 -->
+    <polygon points="646,318 666,318 666,290 674,290 674,262 638,262 638,290 646,290" fill="#263238"/>
+    <rect x="638" y="262" width="36" height="8" fill="#f9a825"/>
+  </g>
+
+  <!-- ===== 车轮与连杆（不颠簸，独立转动） ===== -->
+  <g transform="translate(505,422)">
+    <g>
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="2s" repeatCount="indefinite"/>
+      <use href="#wheelBig"/>
+      <circle cx="13" cy="0" r="4.5" fill="#eceff1" stroke="#455a64" stroke-width="1.5"/>
+    </g>
+  </g>
+  <g transform="translate(590,422)">
+    <g>
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="2s" repeatCount="indefinite"/>
+      <use href="#wheelBig"/>
+      <circle cx="13" cy="0" r="4.5" fill="#eceff1" stroke="#455a64" stroke-width="1.5"/>
+    </g>
+  </g>
+  <g transform="translate(310,436) scale(0.6)">
+    <g><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="2s" repeatCount="indefinite"/><use href="#wheelBig"/></g>
+  </g>
+  <g transform="translate(672,436) scale(0.6)">
+    <g><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="2s" repeatCount="indefinite"/><use href="#wheelBig"/></g>
+  </g>
+
+  <!-- 连杆：沿圆周平移，模拟曲柄 -->
+  <g>
+    <animateTransform attributeName="transform" type="translate" dur="2s" repeatCount="indefinite"
+      values="13 0; 9.2 9.2; 0 13; -9.2 9.2; -13 0; -9.2 -9.2; 0 -13; 9.2 -9.2; 13 0"/>
+    <rect x="512" y="418.5" width="97" height="7" rx="3.5" fill="#607d8b"/>
+    <circle cx="518" cy="422" r="5" fill="#455a64"/>
+    <circle cx="603" cy="422" r="5" fill="#455a64"/>
+  </g>
+
+  <!-- ===== 蒸汽烟团 ===== -->
+  <g fill="#eceff1">
+    <circle cx="656" cy="252" r="8" opacity="0">
+      <animate attributeName="cx" values="656;640;600;560" keyTimes="0;0.3;0.7;1" dur="2.1s" begin="0s" repeatCount="indefinite"/>
+      <animate attributeName="cy" values="252;212;162;120" keyTimes="0;0.3;0.7;1" dur="2.1s" begin="0s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="7;14;22;30" keyTimes="0;0.3;0.7;1" dur="2.1s" begin="0s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0.95;0.7;0" keyTimes="0;0.15;0.6;1" dur="2.1s" begin="0s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="656" cy="252" r="8" opacity="0">
+      <animate attributeName="cx" values="656;640;600;560" keyTimes="0;0.3;0.7;1" dur="2.1s" begin="-0.7s" repeatCount="indefinite"/>
+      <animate attributeName="cy" values="252;212;162;120" keyTimes="0;0.3;0.7;1" dur="2.1s" begin="-0.7s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="7;14;22;30" keyTimes="0;0.3;0.7;1" dur="2.1s" begin="-0.7s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0.95;0.7;0" keyTimes="0;0.15;0.6;1" dur="2.1s" begin="-0.7s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="656" cy="252" r="8" opacity="0">
+      <animate attributeName="cx" values="656;640;600;560" keyTimes="0;0.3;0.7;1" dur="2.1s" begin="-1.4s" repeatCount="indefinite"/>
+      <animate attributeName="cy" values="252;212;162;120" keyTimes="0;0.3;0.7;1" dur="2.1s" begin="-1.4s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="7;14;22;30" keyTimes="0;0.3;0.7;1" dur="2.1s" begin="-1.4s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0.95;0.7;0" keyTimes="0;0.15;0.6;1" dur="2.1s" begin="-1.4s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <!-- ===== 前景草地（快速视差） ===== -->
+  <rect y="485" width="900" height="35" fill="#689f38"/>
+  <g>
+    <animateTransform attributeName="transform" type="translate" from="0 0" to="-150 0" dur="0.45s" repeatCount="indefinite"/>
+    <use href="#tuft" transform="translate(20,492)"/>
+    <use href="#tuft" transform="translate(170,498) scale(0.8)"/>
+    <use href="#tuft" transform="translate(320,492)"/>
+    <use href="#tuft" transform="translate(470,498) scale(0.8)"/>
+    <use href="#tuft" transform="translate(620,492)"/>
+    <use href="#tuft" transform="translate(770,498) scale(0.8)"/>
+    <use href="#tuft" transform="translate(920,492)"/>
+    <use href="#tuft" transform="translate(1070,498) scale(0.8)"/>
+  </g>
+</svg>

@@ -1,0 +1,227 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" width="900" height="420">
+  <title>大熊猫坐在蒸汽火车上</title>
+
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5eb3d6"/><stop offset="100%" stop-color="#dff1fb"/>
+    </linearGradient>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6aa02d"/><stop offset="100%" stop-color="#3c6b16"/>
+    </linearGradient>
+    <linearGradient id="boiler" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7b8794"/><stop offset="40%" stop-color="#2b3440"/><stop offset="100%" stop-color="#0d1117"/>
+    </linearGradient>
+    <linearGradient id="cab" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e0413c"/><stop offset="100%" stop-color="#8a1c1c"/>
+    </linearGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#b07a3c"/><stop offset="100%" stop-color="#6d4a20"/>
+    </linearGradient>
+    <radialGradient id="sun"><stop offset="0%" stop-color="#fffde7"/><stop offset="100%" stop-color="#fdd835"/></radialGradient>
+
+    <g id="tree">
+      <rect x="-4" y="-34" width="8" height="34" fill="#5b3a1a"/>
+      <circle cx="0" cy="-48" r="22" fill="#1f7a3d"/>
+      <circle cx="-15" cy="-34" r="15" fill="#176331"/>
+      <circle cx="15" cy="-34" r="15" fill="#176331"/>
+    </g>
+    <g id="treeline">
+      <use href="#tree" x="70" y="318"/><use href="#tree" x="250" y="318"/>
+      <use href="#tree" x="430" y="318"/><use href="#tree" x="610" y="318"/>
+      <use href="#tree" x="800" y="318"/>
+    </g>
+
+    <g id="hillset">
+      <path d="M-60 304 Q60 226 180 304 Z" fill="#8fb0c9"/>
+      <path d="M170 304 Q300 214 430 304 Z" fill="#9dbcd4"/>
+      <path d="M420 304 Q550 232 680 304 Z" fill="#8fb0c9"/>
+      <path d="M670 304 Q800 220 930 304 Z" fill="#a3c1d8"/>
+    </g>
+
+    <g id="sleepers" fill="#4a4136">
+      <rect x="0" y="331" width="26" height="8"/><rect x="45" y="331" width="26" height="8"/>
+      <rect x="90" y="331" width="26" height="8"/><rect x="135" y="331" width="26" height="8"/>
+      <rect x="180" y="331" width="26" height="8"/><rect x="225" y="331" width="26" height="8"/>
+      <rect x="270" y="331" width="26" height="8"/><rect x="315" y="331" width="26" height="8"/>
+      <rect x="360" y="331" width="26" height="8"/><rect x="405" y="331" width="26" height="8"/>
+      <rect x="450" y="331" width="26" height="8"/><rect x="495" y="331" width="26" height="8"/>
+      <rect x="540" y="331" width="26" height="8"/><rect x="585" y="331" width="26" height="8"/>
+      <rect x="630" y="331" width="26" height="8"/><rect x="675" y="331" width="26" height="8"/>
+      <rect x="720" y="331" width="26" height="8"/><rect x="765" y="331" width="26" height="8"/>
+      <rect x="810" y="331" width="26" height="8"/><rect x="855" y="331" width="26" height="8"/>
+    </g>
+
+    <g id="tufts" fill="#2b5210">
+      <path d="M10 356 l8 -22 l8 22 z"/><path d="M100 356 l8 -22 l8 22 z"/>
+      <path d="M190 356 l8 -22 l8 22 z"/><path d="M280 356 l8 -22 l8 22 z"/>
+      <path d="M370 356 l8 -22 l8 22 z"/><path d="M460 356 l8 -22 l8 22 z"/>
+      <path d="M550 356 l8 -22 l8 22 z"/><path d="M640 356 l8 -22 l8 22 z"/>
+      <path d="M730 356 l8 -22 l8 22 z"/><path d="M820 356 l8 -22 l8 22 z"/>
+    </g>
+  </defs>
+
+  <style>
+    .far{animation:slide900 24s linear infinite}
+    .mid{animation:slide900 8s linear infinite}
+    .sleep{animation:slide45 .22s linear infinite}
+    .fg{animation:slide90 .3s linear infinite}
+    .bob{animation:bob .45s ease-in-out infinite alternate}
+    @keyframes slide900{from{transform:translateX(0)}to{transform:translateX(-900px)}}
+    @keyframes slide45{from{transform:translateX(0)}to{transform:translateX(-45px)}}
+    @keyframes slide90{from{transform:translateX(0)}to{transform:translateX(-90px)}}
+    @keyframes bob{from{transform:translateY(0)}to{transform:translateY(-2.5px)}}
+    @media (prefers-reduced-motion: reduce){*{animation:none}}
+  </style>
+
+  <!-- 天空 / 太阳 -->
+  <rect width="900" height="420" fill="url(#sky)"/>
+  <circle cx="790" cy="70" r="42" fill="url(#sun)"/>
+
+  <!-- 远山（视差） -->
+  <g class="far"><use href="#hillset"/><use href="#hillset" transform="translate(900,0)"/></g>
+
+  <!-- 地面 -->
+  <rect y="300" width="900" height="120" fill="url(#ground)"/>
+
+  <!-- 中景树（视差） -->
+  <g class="mid"><use href="#treeline"/><use href="#treeline" transform="translate(900,0)"/></g>
+
+  <!-- 道砟 / 铁轨 / 轨枕 -->
+  <rect y="316" width="900" height="36" fill="#7c7263"/>
+  <rect y="316" width="900" height="3" fill="#8f8574"/>
+  <rect y="326" width="900" height="5" fill="#4a4a52"/>
+  <g class="sleep"><use href="#sleepers"/><use href="#sleepers" transform="translate(900,0)"/></g>
+
+  <!-- 前景草丛 -->
+  <rect y="352" width="900" height="68" fill="#3f7a18"/>
+  <g class="fg"><use href="#tufts"/><use href="#tufts" transform="translate(900,0)"/></g>
+
+  <!-- 速度线 -->
+  <g stroke="#ffffff" stroke-width="4" stroke-linecap="round">
+    <line x1="150" y1="190" x2="270" y2="190">
+      <animateTransform attributeName="transform" type="translate" values="80 0;-160 0" dur="0.9s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;.7;0" dur="0.9s" repeatCount="indefinite"/>
+    </line>
+    <line x1="120" y1="245" x2="230" y2="245">
+      <animateTransform attributeName="transform" type="translate" values="80 0;-160 0" dur="0.75s" begin="0.2s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;.6;0" dur="0.75s" begin="0.2s" repeatCount="indefinite"/>
+    </line>
+    <line x1="160" y1="285" x2="250" y2="285">
+      <animateTransform attributeName="transform" type="translate" values="80 0;-160 0" dur="0.85s" begin="0.45s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;.5;0" dur="0.85s" begin="0.45s" repeatCount="indefinite"/>
+    </line>
+  </g>
+
+  <!-- ============ 火车（整体颠簸） ============ -->
+  <g class="bob">
+
+    <!-- 平板车厢 -->
+    <rect x="290" y="278" width="180" height="16" rx="3" fill="url(#wood)"/>
+    <rect x="296" y="294" width="168" height="8" fill="#3f3f46"/>
+    <rect x="470" y="284" width="24" height="7" fill="#52525b"/>
+    <g transform="translate(330,310)">
+      <g><animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="0.5s" repeatCount="indefinite"/>
+        <circle r="16" fill="#1f2937"/><circle r="5" fill="#9ca3af"/>
+        <rect x="-1.5" y="-14" width="3" height="28" fill="#6b7280"/><rect x="-14" y="-1.5" width="28" height="3" fill="#6b7280"/></g>
+    </g>
+    <g transform="translate(430,310)">
+      <g><animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="0.5s" repeatCount="indefinite"/>
+        <circle r="16" fill="#1f2937"/><circle r="5" fill="#9ca3af"/>
+        <rect x="-1.5" y="-14" width="3" height="28" fill="#6b7280"/><rect x="-14" y="-1.5" width="28" height="3" fill="#6b7280"/></g>
+    </g>
+
+    <!-- 大熊猫 -->
+    <g>
+      <ellipse cx="352" cy="268" rx="21" ry="12" fill="#1a1a1a"/>
+      <ellipse cx="408" cy="268" rx="21" ry="12" fill="#1a1a1a"/>
+      <ellipse cx="380" cy="246" rx="35" ry="33" fill="#fdfdfd"/>
+      <ellipse cx="349" cy="243" rx="12" ry="22" fill="#1a1a1a" transform="rotate(-12 349 243)"/>
+      <ellipse cx="411" cy="243" rx="12" ry="22" fill="#1a1a1a" transform="rotate(12 411 243)"/>
+      <circle cx="356" cy="176" r="13" fill="#1a1a1a"/>
+      <circle cx="404" cy="176" r="13" fill="#1a1a1a"/>
+      <circle cx="380" cy="200" r="33" fill="#fdfdfd"/>
+      <ellipse cx="368" cy="198" rx="11" ry="13" fill="#1a1a1a" transform="rotate(-20 368 198)"/>
+      <ellipse cx="392" cy="198" rx="11" ry="13" fill="#1a1a1a" transform="rotate(20 392 198)"/>
+      <circle cx="368" cy="197" r="4" fill="#fff"/><circle cx="392" cy="197" r="4" fill="#fff"/>
+      <circle cx="369" cy="197" r="2" fill="#111"/><circle cx="393" cy="197" r="2" fill="#111"/>
+      <ellipse cx="380" cy="215" rx="6" ry="4" fill="#1a1a1a"/>
+      <path d="M372 222 q8 7 16 0" fill="none" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round"/>
+      <path d="M350 229 Q380 245 410 229 L414 240 Q380 258 346 240 Z" fill="#e11d48"/>
+      <path d="M410 236 q20 4 30 20" fill="none" stroke="#e11d48" stroke-width="8" stroke-linecap="round">
+        <animateTransform attributeName="transform" type="rotate" values="-8 410 236;10 410 236;-8 410 236" dur="0.6s" repeatCount="indefinite"/>
+      </path>
+    </g>
+
+    <!-- 机车：驾驶室 -->
+    <rect x="490" y="180" width="100" height="104" rx="6" fill="url(#cab)"/>
+    <rect x="504" y="196" width="44" height="34" rx="4" fill="#bfe6f5"/>
+    <rect x="486" y="170" width="112" height="12" rx="4" fill="#111827"/>
+    <rect x="486" y="284" width="290" height="12" fill="#1f2937"/>
+
+    <!-- 动轮 -->
+    <g transform="translate(595,300)">
+      <g><animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="0.7s" repeatCount="indefinite"/>
+        <circle r="26" fill="#111827"/><circle r="7" fill="#9ca3af"/>
+        <rect x="-2" y="-24" width="4" height="48" fill="#6b7280"/><rect x="-24" y="-2" width="48" height="4" fill="#6b7280"/>
+        <circle cx="14" cy="0" r="4" fill="#d1d5db"/></g>
+    </g>
+    <g transform="translate(660,300)">
+      <g><animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="0.7s" repeatCount="indefinite"/>
+        <circle r="26" fill="#111827"/><circle r="7" fill="#9ca3af"/>
+        <rect x="-2" y="-24" width="4" height="48" fill="#6b7280"/><rect x="-24" y="-2" width="48" height="4" fill="#6b7280"/>
+        <circle cx="14" cy="0" r="4" fill="#d1d5db"/></g>
+    </g>
+    <g transform="translate(725,300)">
+      <g><animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="0.7s" repeatCount="indefinite"/>
+        <circle r="26" fill="#111827"/><circle r="7" fill="#9ca3af"/>
+        <rect x="-2" y="-24" width="4" height="48" fill="#6b7280"/><rect x="-24" y="-2" width="48" height="4" fill="#6b7280"/>
+        <circle cx="14" cy="0" r="4" fill="#d1d5db"/></g>
+    </g>
+    <g transform="translate(770,312)">
+      <g><animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="0.4s" repeatCount="indefinite"/>
+        <circle r="14" fill="#111827"/><circle r="4" fill="#9ca3af"/>
+        <rect x="-1.5" y="-12" width="3" height="24" fill="#6b7280"/></g>
+    </g>
+
+    <!-- 连杆（往复运动） -->
+    <rect x="609" y="297" width="130" height="6" rx="3" fill="#cbd5e1">
+      <animateTransform attributeName="transform" type="translate"
+        values="-10 0;-7 -7;0 -10;7 -7;10 0;7 7;0 10;-7 7;-10 0" dur="0.7s" repeatCount="indefinite"/>
+    </rect>
+
+    <!-- 锅炉 -->
+    <rect x="560" y="222" width="205" height="62" rx="30" fill="url(#boiler)"/>
+    <rect x="600" y="222" width="7" height="62" fill="#0b1220" opacity=".55"/>
+    <rect x="690" y="222" width="7" height="62" fill="#0b1220" opacity=".55"/>
+    <rect x="634" y="204" width="32" height="20" rx="10" fill="#d4af37"/>
+    <rect x="731" y="192" width="24" height="32" fill="#232a33"/>
+    <path d="M723 192 h40 l-6 -12 h-28 z" fill="#2b3440"/>
+    <circle cx="762" cy="242" r="9" fill="#fff3b0"/>
+    <path d="M764 288 L802 302 L764 302 Z" fill="#4b5563"/>
+    <rect x="756" y="284" width="10" height="18" fill="#111827"/>
+  </g>
+
+  <!-- 烟囱蒸汽（画在最上层） -->
+  <g transform="translate(743,176)">
+    <circle r="10" fill="#f3f4f6" opacity="0">
+      <animate attributeName="opacity" values="0;.9;.6;0" dur="2.6s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="8;20;34" dur="2.6s" repeatCount="indefinite"/>
+      <animateTransform attributeName="transform" type="translate" values="0 0;-70 -60;-170 -130" dur="2.6s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="10" fill="#f3f4f6" opacity="0">
+      <animate attributeName="opacity" values="0;.9;.6;0" dur="2.6s" begin="0.65s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="8;20;34" dur="2.6s" begin="0.65s" repeatCount="indefinite"/>
+      <animateTransform attributeName="transform" type="translate" values="0 0;-70 -60;-170 -130" dur="2.6s" begin="0.65s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="10" fill="#f3f4f6" opacity="0">
+      <animate attributeName="opacity" values="0;.9;.6;0" dur="2.6s" begin="1.3s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="8;20;34" dur="2.6s" begin="1.3s" repeatCount="indefinite"/>
+      <animateTransform attributeName="transform" type="translate" values="0 0;-70 -60;-170 -130" dur="2.6s" begin="1.3s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="10" fill="#f3f4f6" opacity="0">
+      <animate attributeName="opacity" values="0;.9;.6;0" dur="2.6s" begin="1.95s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="8;20;34" dur="2.6s" begin="1.95s" repeatCount="indefinite"/>
+      <animateTransform attributeName="transform" type="translate" values="0 0;-70 -60;-170 -130" dur="2.6s" begin="1.95s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+</svg>
