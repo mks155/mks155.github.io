@@ -22,7 +22,7 @@
     })
     .map((x) => x.m);
 
-  // ---- 排序状态：时间 / 跑分 × 升序 / 降序 ----
+  // ---- 排序状态：时间 / 评分 × 升序 / 降序 ----
   const SORTS = {
     time: function (m) { return parseTime(m.uploadedAt); },
     score: function (m) {

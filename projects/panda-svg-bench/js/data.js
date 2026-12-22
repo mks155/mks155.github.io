@@ -17,7 +17,7 @@
 //   fmt         产物格式：SVG（独立 .svg 文档）或 HTML（包装页 / 扩展名为 .html）
 //   tps         生成速度 tokens/s（文件名末位数字，实测值）
 //   uploadedAt  收录日期 YYYY-MM-DD（暂按文件落盘日期填写）
-//   note        一句话观察备注：画面内容 + 动画表现，不跑分
+//   note        一句话观察备注：画面内容 + 动画表现，不评分
 //   tags        2–3 个短标签
 window.PANDA_BENCH = [
   {
