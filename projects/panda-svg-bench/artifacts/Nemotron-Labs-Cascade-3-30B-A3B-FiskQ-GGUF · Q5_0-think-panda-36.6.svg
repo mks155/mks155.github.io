@@ -1,0 +1,95 @@
+<svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
+  <!-- 定义动画的样式 -->
+  <style>
+    .wheel { animation: spin 2s linear infinite; transform-origin: center; }
+    .smoke { animation: drift 3s ease-in-out infinite; opacity: 0; }
+    .panda-body { animation: bob 3s ease-in-out infinite; }
+    
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    
+    @keyframes drift {
+      0% { opacity: 0; transform: translate(0, 0); }
+      30% { opacity: 0.6; transform: translate(10px, -20px); }
+      60% { opacity: 0.4; transform: translate(20px, -40px); }
+      100% { opacity: 0; transform: translate(30px, -60px); }
+    }
+    
+    @keyframes bob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-2px); }
+    }
+  </style>
+
+  <!-- 背景天空 -->
+  <rect width="800" height="400" fill="#87CEEB" />
+  
+  <!-- 背景滚动的云朵 -->
+  <g class="drift-cloud">
+    <circle cx="100" cy="80" r="30" fill="white" opacity="0.8" />
+    <circle cx="120" cy="90" r="25" fill="white" opacity="0.8" />
+    <circle cx="80" cy="90" r="25" fill="white" opacity="0.8" />
+  </g>
+
+  <!-- 背景滚动的草地 -->
+  <rect x="0" y="300" width="800" height="100" fill="#4CAF50" />
+  <g opacity="0.6">
+    <path d="M100,300 L120,350 L80,350 Z" fill="#2E7D32" />
+    <path d="M200,300 L220,350 L180,350 Z" fill="#2E7D32" />
+    <path d="M300,300 L320,350 L280,350 Z" fill="#2E7D32" />
+    <path d="M400,300 L420,350 L380,350 Z" fill="#2E7D32" />
+    <path d="M500,300 L520,350 L480,350 Z" fill="#2E7D32" />
+    <path d="M600,300 L620,350 L580,350 Z" fill="#2E7D32" />
+    <path d="M700,300 L720,350 L680,350 Z" fill="#2E7D32" />
+  </g>
+
+  <!-- 火车主体 -->
+  <g class="panda-body">
+    <!-- 火车车厢/机身 -->
+    <rect x="320" y="200" width="200" height="100" rx="15" fill="#333" />
+    <rect x="340" y="220" width="160" height="60" rx="10" fill="#222" />
+    
+    <!-- 熊猫身体 -->
+    <circle cx="370" cy="220" r="30" fill="white" /> <!-- 腹部 -->
+    <circle cx="345" cy="210" r="12" fill="#333" /> <!-- 耳朵 -->
+    <circle cx="345" cy="195" r="12" fill="#333" /> <!-- 耳朵 -->
+    <circle cx="355" cy="225" r="3" fill="#333" /> <!-- 眼睛 -->
+    <circle cx="375" cy="225" r="3" fill="#333" /> <!-- 眼睛 -->
+    <ellipse cx="365" cy="245" rx="10" ry="5" fill="#333" /> <!-- 鼻子 -->
+    
+    <!-- 蒸汽动画部分 -->
+    <!-- 烟雾 -->
+    <circle class="smoke" cx="390" cy="180" r="10" fill="white" />
+    <circle class="smoke" cx="390" cy="180" r="10" fill="white" opacity="0.6" style="animation-delay: 0.5s;" />
+    <circle class="smoke" cx="390" cy="180" r="10" fill="white" opacity="0.4" style="animation-delay: 1s;" />
+    
+    <!-- 火车头 -->
+    <path d="M320,200 L280,200 L280,130 L320,130 Z" fill="#222" />
+    <rect x="280" y="130" width="40" height="30" fill="#111" /> <!-- 烟囱 -->
+    <rect x="282" y="130" width="36" height="5" fill="#555" /> <!-- 火管 -->
+    
+    <!-- 轮子 -->
+    <circle class="wheel" cx="350" cy="300" r="15" fill="#888" stroke="#333" stroke-width="2" />
+    <circle class="wheel" cx="410" cy="300" r="15" fill="#888" stroke="#333" stroke-width="2" />
+    <circle cx="350" cy="300" r="6" fill="#333" />
+    <circle cx="410" cy="300" r="6" fill="#333" />
+    
+    <!-- 驾驶台小盖子 -->
+    <rect x="330" y="160" width="60" height="5" rx="2" fill="#555" />
+  </g>
+
+  <!-- 速度线 -->
+  <g stroke="white" stroke-width="2" opacity="0.7">
+    <line x1="0" y1="320" x2="100" y2="320">
+      <animate attributeName="x2" from="100" to="-10" dur="0.5s" repeatCount="indefinite" />
+    </line>
+    <line x1="0" y1="350" x2="100" y2="350">
+      <animate attributeName="x2" from="100" to="-10" dur="0.5s" repeatCount="indefinite" />
+    </line>
+    <line x1="0" y1="370" x2="100" y2="370">
+      <animate attributeName="x2" from="100" to="-10" dur="0.5s" repeatCount="indefinite" />
+    </line>
+  </g>
+</svg>

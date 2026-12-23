@@ -1274,5 +1274,29 @@ window.SNAKE_LLM_MODELS = [
     },
     note: "打开就直接跑起来，方向键、字母键和滑动都能转向，每五十分提一档，最高分边吃边更新并保留。没有声音，蛇身颜色由亮到暗，撞死后画面压暗显示得分。",
     tags: ["可玩", "加速节奏"]
+  },
+  {
+    id: "nemotron-labs-cascade-3-30b-a3b-fiskq-q5_0-think",
+    name: "Nemotron-Labs-Cascade-3-30B-A3B",
+    file: "models/Nemotron-Labs-Cascade-3-30B-A3B · FiskQ-Q5_0(think).html",
+    family: "Nemotron",
+    quant: "FiskQ-Q5_0",
+    thinkingDepth: "think",
+    params: "30B-A3B",
+    backend: "Unsloth Desktop",
+    tps: 27.4,
+    uploadedAt: "2026-12-23",
+    review: {
+      rubric: "1.0",
+      score: 0,
+      grade: "E",
+      verdict: "开局失效",
+      evidence: "[T1 实测] 清除 localStorage 后无输入连续采样 900ms，画布指纹变化 0 次、蛇头停在 (200,200) => 不自动开局。[T2 实测] 「开始游戏」104x44、elementFromPoint 命中自身 => 可达；「重置数据」104x44 同样可达；526px 窄视口下 .mobile-controls 显示，▲ 按钮 29x25 且命中自身，但 onclick 传小写 'up'、changeDirection 只比较大写 'UP'，点击后方向仍为 null => 屏幕方向键无效；全文无 touchstart/touchmove/touchend 监听，也无 WASD 分支。[T1b 实测] 点击「开始游戏」后连续采样 9 秒，画布指纹变化 0 次、首次变化无；window error 捕获 92 次「Uncaught TypeError: Cannot read properties of undefined (reading 'x') @222」=> 生存测试不通过，开局即死 => boot 0，按 zeroRule 其余八项一律计 0，总分 0、等级 E、verdict 开局失效。[T3 实测] 先派发 ArrowUp 再点开始，330ms 后蛇头由 (200,200) 推进到 (200,140)；再派发 ArrowLeft 后到 (140,140)；朝左时派发 ArrowRight 被拒，仍向左走到 (60,140) => 方向键可用、180° 反转保护成立。[T4/规则静态判定] move() 的 newHead 仅按 d 的四个大写方向赋值，初始 d=null 且 startGame 不设初始方向，首 tick 对 undefined 读 .x 抛错；update() 里的撞墙与自撞判死逻辑从未被调用，move() 无边界与自撞检测，实测蛇头走到 (-240,140) 仍在计时、gameEnded 仍为 false、无结束画面；食物在 1..19 格随机生成且不检查蛇身 => DEAD_CODE、FOOD_ON_SNAKE。[T8 实测+静态判定] 分数与最高分一直显示 0，进食 +10 的赋值存在但最高分只从 localStorage 读取、全文无写入，最高分也从不更新 => HIGHSCORE_DEAD、NO_PERSIST；进食分支 gameSpeed-=2 但未重建计时器，实测步长恒 100ms => NO_ACCEL；点「重置数据」后方向归 null、旧计时器未清，350ms 内又连续抛 3 次 TypeError。[T6/T7/T9/T10 实测+静态判定] 画布仅黑底、纯色块蛇身与纯色方块食物，无渐变、无蛇眼、无进食或死亡反馈；全文无 AudioContext/audio 元素 => NO_SOUND；画布固定 400x400，未读 devicePixelRatio、无 resize 监听与 CSS 缩放 => NO_RESIZE。",
+      subs: { boot: 0, ctrl: 0, rule: 0, pace: 0, score: 0, vis: 0, sfx: 0, rob: 0, adp: 0 },
+      axes: { play: 0, feel: 0, show: 0, done: 0 },
+      defects: ["DEAD_CODE", "NO_SWIPE", "HIGHSCORE_DEAD", "NO_PERSIST", "NO_ACCEL", "FOOD_ON_SNAKE", "NO_SOUND", "NO_RESIZE"]
+    },
+    note: "进不去游戏：点开始后蛇一动不动，画面停在开局那一帧，手机上的方向按钮点了也没反应。分数和最高分一直停在 0，刷新页面也不会留下记录。",
+    tags: ["开局失效", "无滑动", "食物压身"]
   }
 ];

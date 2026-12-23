@@ -146,5 +146,19 @@ window.PANDA_BENCH = [
     uploadedAt: "2026-12-20",
     note: "熊猫坐在绿色火车顶上，帧间变化弱、运动感差，画面下缘裁切无地面。",
     tags: ["运动弱", "下缘裁切", "熊猫在车顶"]
+  },
+  {
+    id: "nemotron-labs-cascade-3-30b-a3b-fiskq-q5_0",
+    file: "artifacts/Nemotron-Labs-Cascade-3-30B-A3B-FiskQ-GGUF · Q5_0-think-panda-36.6.svg",
+    name: "Nemotron-Labs-Cascade-3-30B-A3B",
+    family: "Nemotron",
+    quant: "FiskQ-Q5_0",
+    think: "think",
+    params: "30B-A3B",
+    fmt: "SVG",
+    tps: 36.6,
+    uploadedAt: "2026-12-23",
+    note: "熊猫坐在黑色火车里，车身只上下轻晃，烟囱冒烟往上飘，白色速度线来回伸缩；轮子在转但整辆车不前进，云和草地也不动。",
+    tags: ["火车静止", "烟雾飘散", "背景静止"]
   }
 ];

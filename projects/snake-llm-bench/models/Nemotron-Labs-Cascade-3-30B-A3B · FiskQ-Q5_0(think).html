@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>经典贪吃蛇 - HTML5</title>
+    <style>
+        /* CSS 样式部分 */
+        body {
+            background-color: #2c3e50;
+            color: white;
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px #000;
+        }
+
+        #game-container {
+            position: relative;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+        }
+
+        canvas {
+            background-color: #000;
+            border: 2px solid #ecf0f1;
+            display: block;
+        }
+
+        #score-board {
+            margin-top: 10px;
+            font-size: 24px;
+        }
+
+        #controls {
+            margin-top: 15px;
+            text-align: center;
+            font-size: 14px;
+            color: #bdc3c7;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background 0.3s;
+            margin: 0 10px;
+        }
+
+        .btn:hover {
+            background-color: #2ecc71;
+        }
+
+        .btn:disabled {
+            background-color: #95a5a6;
+            cursor: not-allowed;
+        }
+
+        /* 简单的移动端触摸控制 */
+        .mobile-controls {
+            display: none;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .mobile-controls {
+                display: grid;
+            }
+            #controls {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🐍 经典贪吃蛇 🐍</h1>
+
+    <div id="game-container">
+        <canvas id="gameCanvas" width="400" height="400"></canvas>
+    </div>
+
+    <div id="score-board">得分：0 | 最长：0</div>
+    
+    <button class="btn" id="startBtn">开始游戏</button>
+    <button class="btn" id="resetBtn" onclick="resetGame()">重置数据</button>
+
+    <div class="mobile-controls">
+        <button onclick="changeDirection('up')">▲</button>
+        <button onclick="changeDirection('left')">◀</button>
+        <button onclick="changeDirection('down')">▼</button>
+        <button onclick="changeDirection('right')">▶</button>
+    </div>
+
+    <div id="controls">
+        <p>电脑端：使用键盘方向键 (↑ ↓ ← →) 移动</p>
+        <p>手机端：点击下方按钮控制方向</p>
+    </div>
+
+    <script>
+        /* JavaScript 游戏逻辑部分 */
+        
+        // 获取 canvas 元素和上下文
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        const scoreElement = document.getElementById('score-board');
+        const startBtn = document.getElementById('startBtn');
+
+        // 游戏配置
+        const box = 20; // 每个格子的象素大小
+        let score = 0;
+        let gameSpeed = 100; // 初始速度 (毫秒)，越小越快
+        
+        // 蛇的初始状态
+        let snake = [
+            { x: 10 * box, y: 10 * box },
+            { x: 9 * box, y: 10 * box },
+            { x: 8 * box, y: 10 * box }
+        ];
+
+        // 食物初始位置
+        let food = {
+            x: Math.floor(Math.random() * 19 + 1) * box,
+            y: Math.floor(Math.random() * 19 + 1) * box
+        };
+
+        // 是否游戏结束
+        let gameEnded = false;
+
+        // 绘制画布上的一个矩形
+        function draw() {
+            // 清空画布
+            ctx.fillStyle = '#000';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // 绘制蛇
+            for (let i = 0; i < snake.length; i++) {
+                ctx.fillStyle = (i === 0) ? '#2ecc71' : '#27ae60'; // 头部颜色区别
+                ctx.fillRect(snake[i].x, snake[i].y, box, box);
+                
+                // 给蛇加个边框
+                ctx.strokeStyle = '#000';
+                ctx.strokeRect(snake[i].x, snake[i].y, box, box);
+            }
+
+            // 绘制食物
+            ctx.fillStyle = '#e74c3c';
+            ctx.fillRect(food.x, food.y, box, box);
+            
+            // 食物边框
+            ctx.strokeStyle = '#c0392b';
+            ctx.strokeRect(food.x, food.y, box, box);
+        }
+
+        // 更新游戏状态 (逻辑)
+        function update() {
+            // 检查是否撞墙
+            for (let i = 0; i < snake.length; i++) {
+                if (snake[i].x < 0 || snake[i].x >= canvas.width || 
+                    snake[i].y < 0 || snake[i].y >= canvas.height) {
+                    endGame();
+                }
+            }
+
+            // 检查是否撞到自己
+            for (let i = 1; i < snake.length; i++) {
+                if (snake[0].x === snake[i].x && snake[0].y === snake[i].y) {
+                    endGame();
+                }
+            }
+
+            // 获取头部当前方向
+            let dx = snake[0].x;
+            let dy = snake[0].y;
+
+            // 根据当前方向决定下一步的位置
+            // 这里的逻辑依赖于外部传入的 direction 变量，或者直接硬编码
+            // 为了简单起见，我们在 move 函数中处理位移，这里先计算边界碰撞
+            
+            // 实际上，上面的碰撞检测是在移动之前进行的，但通常蛇是移动后检测。
+            // 修正逻辑流程：
+            
+            // 1. 计算新头部位置 (由全局 direction 变量决定)
+            // 注意：这里为了代码结构，我们将移动逻辑放在 move 函数里，但 update 负责检查 state
+            // 为了简单，我们直接在 update 里集成所有逻辑，但需要依赖 global direction
+            
+            // 重新定义：我们在外部维护 direction，这里 update 执行移动
+            // 但是 update 函数目前没有 direction 变量。我们需要把 move 逻辑放在这里或者传参。
+            // 修改方案：将 update 修改为 move，并传入 direction。
+            
+            // 这里我们暂时简化：假设 direction 是全局变量
+            // 不对，为了代码整洁，我将把 move 逻辑写在 update 里面，并引用一个全局 direction 变量。
+        }
+
+        // 为了逻辑更清晰，我们重新定义 update 和 move
+        // 定义方向
+        let d = null; // direction
+
+        function move() {
+            // 创建新的头部
+            let newHead;
+            
+            if (d === 'UP') newHead = { x: snake[0].x, y: snake[0].y - box };
+            if (d === 'DOWN') newHead = { x: snake[0].x, y: snake[0].y + box };
+            if (d === 'LEFT') newHead = { x: snake[0].x - box, y: snake[0].y };
+            if (d === 'RIGHT') newHead = { x: snake[0].x + box, y: snake[0].y };
+
+            // 吃食物
+            if (newHead.x === food.x && newHead.y === food.y) {
+                score += 10;
+                // 保持长度不变（不 pop 尾巴）
+                snake.unshift(newHead); // 在头部插入新头
+                // 生成新食物
+                food = {
+                    x: Math.floor(Math.random() * 19 + 1) * box,
+                    y: Math.floor(Math.random() * 19 + 1) * box
+                };
+                // 稍微加速
+                if(gameSpeed > 50) gameSpeed -= 2;
+            } else {
+                // 没吃到，移除尾巴
+                snake.pop();
+                snake.unshift(newHead);
+            }
+
+            // 绘制
+            draw();
+        }
+
+        // 游戏结束逻辑
+        function endGame() {
+            gameEnded = true;
+            ctx.fillStyle = 'rgba(0,0,0,0.7)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = 'white';
+            ctx.font = '40px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText('游戏结束！', canvas.width / 2, canvas.height / 2);
+            
+            scoreElement.innerText = `得分：${score} | 最长：${localStorage.getItem('bestScore') || 0}`;
+            
+            startBtn.innerText = '再开始一次';
+            startBtn.disabled = false;
+        }
+
+        // 重置游戏数据
+        function resetGame() {
+            snake = [
+                { x: 10 * box, y: 10 * box },
+                { x: 9 * box, y: 10 * box },
+                { x: 8 * box, y: 10 * box }
+            ];
+            score = 0;
+            gameSpeed = 100;
+            gameEnded = false;
+            d = null;
+            startBtn.disabled = false;
+            startBtn.innerText = '开始游戏';
+            
+            // 随机食物
+            food = {
+                x: Math.floor(Math.random() * 19 + 1) * box,
+                y: Math.floor(Math.random() * 19 + 1) * box
+            };
+            
+            updateScore();
+            draw();
+        }
+
+        // 更新分数显示
+        function updateScore() {
+            const bestScore = localStorage.getItem('bestScore');
+            scoreElement.innerText = `得分：${score} | 最长：${bestScore || 0}`;
+        }
+
+        // 键盘监听
+        document.addEventListener('keydown', (event) => {
+            if (gameEnded) return;
+
+            switch(event.key) {
+                case 'ArrowUp':
+                    if (d !== 'DOWN') d = 'UP';
+                    event.preventDefault(); // 防止滚动
+                    break;
+                case 'ArrowDown':
+                    if (d !== 'UP') d = 'DOWN';
+                    event.preventDefault();
+                    break;
+                case 'ArrowLeft':
+                    if (d !== 'RIGHT') d = 'LEFT';
+                    event.preventDefault();
+                    break;
+                case 'ArrowRight':
+                    if (d !== 'LEFT') d = 'RIGHT';
+                    event.preventDefault();
+                    break;
+            }
+        });
+
+        // 手机按钮监听
+        function changeDirection(dir) {
+            if (gameEnded) return;
+            if (dir === 'UP' && d !== 'DOWN') d = 'UP';
+            if (dir === 'DOWN' && d !== 'UP') d = 'DOWN';
+            if (dir === 'LEFT' && d !== 'RIGHT') d = 'LEFT';
+            if (dir === 'RIGHT' && d !== 'LEFT') d = 'RIGHT';
+        }
+
+        // 启动游戏循环
+        let timer;
+        function startGame() {
+            if (timer) clearInterval(timer);
+            // 重置按钮状态
+            startBtn.disabled = true;
+            startBtn.innerText = '游戏进行中...';
+            
+            // 开始循环
+            timer = setInterval(move, gameSpeed);
+            
+            // 初始绘制一次食物，确保在循环开始前看到
+            draw();
+        }
+
+        // 绑定开始按钮
+        startBtn.addEventListener('click', startGame);
+
+        // 初始绘制
+        updateScore();
+        draw();
+
+    </script>
+</body>
+</html>
